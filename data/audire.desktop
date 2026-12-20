@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=Audire
+GenericName=Media Player
+GenericName[pt_BR]=Reprodutor de mídia
+Comment=Native, lightweight and minimalist universal media player for Perspicio OS
+Comment[pt_BR]=Músicas, vídeos e filmes num só aplicativo — Listen. Watch. Experience.
+Exec=audire %F
+TryExec=audire
+Icon=audire
+Terminal=false
+StartupNotify=true
+StartupWMClass=audire
+Categories=AudioVideo;Audio;Video;Player;Qt;
+Keywords=music;video;movie;player;audio;mp3;flac;mkv;mp4;playlist;música;vídeo;filme;reprodutor;áudio;audiolivro;podcast;série;lista;
+MimeType=audio/mpeg;audio/mp3;audio/x-mp3;audio/flac;audio/x-flac;audio/wav;audio/x-wav;audio/vnd.wave;audio/aac;audio/x-aac;audio/mp4;audio/x-m4a;audio/x-m4b;audio/ogg;audio/x-vorbis+ogg;audio/vorbis;audio/opus;audio/x-opus+ogg;audio/x-ms-wma;audio/x-aiff;audio/aiff;audio/x-ape;audio/ac3;audio/vnd.dts;audio/x-matroska;audio/x-wavpack;audio/x-musepack;audio/webm;audio/x-mpegurl;audio/mpegurl;audio/x-scpls;application/vnd.apple.mpegurl;video/mp4;video/x-matroska;video/x-msvideo;video/avi;video/quicktime;video/webm;video/mpeg;video/x-ms-wmv;video/x-flv;video/x-m4v;video/mp2t;video/vnd.dlna.mpeg-tts;video/ogg;video/x-ogm+ogg;video/3gpp;video/3gpp2;video/x-ms-asf;video/dv;
+Actions=EnqueueFiles;NewWindow;
+
+[Desktop Action EnqueueFiles]
+Name=Add to Queue
+Name[pt_BR]=Adicionar à fila
+Exec=audire --enqueue %F
+
+[Desktop Action NewWindow]
+Name=New Window
+Name[pt_BR]=Nova janela
+Exec=audire --new-instance

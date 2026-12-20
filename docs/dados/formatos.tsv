@@ -1,0 +1,32 @@
+arquivo	lido	tipo	conteiner	codec_audio	codec_video	reproducao	tem_video
+a.aac	ok	audio	aac	aac		tocou	0
+a.ac3	ok	audio	ac3	ac3		tocou	0
+a.aiff	ok	audio	aiff	pcm_s16be		tocou	0
+a.dts	ok	audio	dts	dts		tocou	0
+a.flac	ok	audio	flac	flac		tocou	0
+a.m4a	ok	audio	mov	aac		tocou	0
+a.mka	ok	audio	matroska	opus		tocou	0
+a.mp2	ok	audio	mp3	mp2		tocou	0
+a.mp3	ok	audio	mp3	mp3		tocou	0
+a.ogg	ok	audio	ogg	vorbis		tocou	0
+a.opus	ok	audio	ogg	opus		tocou	0
+a.wav	ok	audio	wav	pcm_s16le		tocou	0
+a.wma	ok	audio	asf	wmav2		tocou	0
+a.wv	ok	audio	wv	wavpack		tocou	0
+alac.m4a	ok	audio	mov	alac		tocou	0
+av1.mp4	ok	video	mov	aac	av1	tocou	1
+flv1.flv	ok	video	flv	mp3	flv1	tocou	1
+h264.m2ts	ok	video	mpegts	ac3	h264	tocou	1
+h264.m4v	ok	video	mov	aac	h264	tocou	1
+h264.mov	ok	video	mov	aac	h264	tocou	1
+h264.mp4	ok	video	mov	aac	h264	tocou	1
+h264.ts	ok	video	mpegts	aac	h264	tocou	1
+hevc.mkv	ok	video	matroska	aac	hevc	tocou	1
+hires.flac	ok	audio	flac	flac		tocou	0
+mpeg2.mpeg	ok	video	mpeg	mp2	mpeg2video	tocou	1
+mpeg2.mpg	ok	video	mpeg	mp2	mpeg2video	tocou	1
+mpeg4.avi	ok	video	avi	mp3	mpeg4	tocou	1
+vp8.ogv	ok	video	ogg	vorbis	vp8	tocou	1
+vp8.webm	ok	video	matroska	vorbis	vp8	tocou	1
+vp9.webm	ok	video	matroska	opus	vp9	tocou	1
+wmv2.wmv	ok	video	asf	wmav2	wmv2	tocou	1

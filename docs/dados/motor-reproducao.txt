@@ -1,0 +1,37 @@
+RUN 1 play file long.mp3 seconds 20 start_ms 6.1 cpu_pct 1.0 rss_kb 59980 rss_peak_kb 59980 rss_engine_kb 10020 dropped 0 hwdec no seek_ms_median 3.8
+MPV 1 long.mp3 user 0.17 sys 0.05 wall 20.11 maxrss_kb 50448
+RUN 1 play file long.flac seconds 20 start_ms 4.5 cpu_pct 0.8 rss_kb 59576 rss_peak_kb 59576 rss_engine_kb 9616 dropped 0 hwdec no seek_ms_median 0.8
+MPV 1 long.flac user 0.14 sys 0.04 wall 20.08 maxrss_kb 49620
+RUN 1 play file v720.mp4 seconds 15 start_ms 22.9 cpu_pct 10.3 rss_kb 84208 rss_peak_kb 84208 rss_engine_kb 34304 dropped 0 hwdec no seek_ms_median 33.8
+MPV 1 v720.mp4 user 1.48 sys 0.08 wall 15.10 maxrss_kb 74448
+RUN 1 play file v1080.mp4 seconds 15 start_ms 41.0 cpu_pct 19.9 rss_kb 108928 rss_peak_kb 108928 rss_engine_kb 58960 dropped 0 hwdec no seek_ms_median 34.1
+MPV 1 v1080.mp4 user 3.01 sys 0.08 wall 15.13 maxrss_kb 98988
+RUN 1 play file v4k.mp4 seconds 12 start_ms 151.2 cpu_pct 75.4 rss_kb 240884 rss_peak_kb 242304 rss_engine_kb 190940 dropped 0 hwdec no seek_ms_median 106.2
+MPV 1 v4k.mp4 user 9.13 sys 0.12 wall 12.18 maxrss_kb 231044
+RUN 1 play file v4k-hevc.mkv seconds 12 start_ms 148.3 cpu_pct 95.8 rss_kb 265016 rss_peak_kb 265080 rss_engine_kb 215056 dropped 0 hwdec no seek_ms_median 148.7
+MPV 1 v4k-hevc.mkv user 10.29 sys 0.13 wall 12.22 maxrss_kb 254380
+RUN 2 play file long.mp3 seconds 20 start_ms 7.1 cpu_pct 1.0 rss_kb 59896 rss_peak_kb 59896 rss_engine_kb 9988 dropped 0 hwdec no seek_ms_median 4.5
+MPV 2 long.mp3 user 0.16 sys 0.04 wall 20.05 maxrss_kb 50592
+RUN 2 play file long.flac seconds 20 start_ms 3.9 cpu_pct 0.9 rss_kb 59536 rss_peak_kb 59536 rss_engine_kb 9644 dropped 0 hwdec no seek_ms_median 1.0
+MPV 2 long.flac user 0.13 sys 0.07 wall 20.05 maxrss_kb 50076
+RUN 2 play file v720.mp4 seconds 15 start_ms 21.5 cpu_pct 10.5 rss_kb 84240 rss_peak_kb 84240 rss_engine_kb 34296 dropped 0 hwdec no seek_ms_median 33.3
+MPV 2 v720.mp4 user 1.52 sys 0.03 wall 15.10 maxrss_kb 74368
+RUN 2 play file v1080.mp4 seconds 15 start_ms 36.8 cpu_pct 19.5 rss_kb 108900 rss_peak_kb 108900 rss_engine_kb 59040 dropped 0 hwdec no seek_ms_median 34.0
+MPV 2 v1080.mp4 user 2.84 sys 0.07 wall 15.08 maxrss_kb 99104
+RUN 2 play file v4k.mp4 seconds 12 start_ms 113.3 cpu_pct 76.3 rss_kb 240772 rss_peak_kb 242316 rss_engine_kb 190848 dropped 0 hwdec no seek_ms_median 124.7
+MPV 2 v4k.mp4 user 9.60 sys 0.12 wall 12.21 maxrss_kb 231508
+RUN 2 play file v4k-hevc.mkv seconds 12 start_ms 157.1 cpu_pct 96.2 rss_kb 264892 rss_peak_kb 286456 rss_engine_kb 214912 dropped 0 hwdec no seek_ms_median 208.8
+MPV 2 v4k-hevc.mkv user 11.66 sys 0.24 wall 12.23 maxrss_kb 254560
+RUN 3 play file long.mp3 seconds 20 start_ms 5.6 cpu_pct 1.0 rss_kb 59968 rss_peak_kb 59968 rss_engine_kb 10016 dropped 0 hwdec no seek_ms_median 3.9
+MPV 3 long.mp3 user 0.17 sys 0.05 wall 20.07 maxrss_kb 50284
+RUN 3 play file long.flac seconds 20 start_ms 5.4 cpu_pct 0.9 rss_kb 59512 rss_peak_kb 59512 rss_engine_kb 9640 dropped 0 hwdec no seek_ms_median 1.0
+MPV 3 long.flac user 0.12 sys 0.07 wall 20.10 maxrss_kb 49908
+RUN 3 play file v720.mp4 seconds 15 start_ms 23.1 cpu_pct 11.0 rss_kb 84160 rss_peak_kb 84160 rss_engine_kb 34248 dropped 0 hwdec no seek_ms_median 34.1
+MPV 3 v720.mp4 user 1.62 sys 0.07 wall 15.12 maxrss_kb 74584
+RUN 3 play file v1080.mp4 seconds 15 start_ms 43.8 cpu_pct 19.8 rss_kb 108864 rss_peak_kb 108864 rss_engine_kb 58980 dropped 0 hwdec no seek_ms_median 33.5
+MPV 3 v1080.mp4 user 2.90 sys 0.16 wall 15.09 maxrss_kb 99176
+RUN 3 play file v4k.mp4 seconds 12 start_ms 126.1 cpu_pct 81.6 rss_kb 240944 rss_peak_kb 242360 rss_engine_kb 190940 dropped 0 hwdec no seek_ms_median 87.2
+MPV 3 v4k.mp4 user 9.63 sys 0.16 wall 12.21 maxrss_kb 229036
+RUN 3 play file v4k-hevc.mkv seconds 12 start_ms 133.0 cpu_pct 98.7 rss_kb 264796 rss_peak_kb 264932 rss_engine_kb 214936 dropped 0 hwdec no seek_ms_median 190.1
+MPV 3 v4k-hevc.mkv user 10.54 sys 0.24 wall 12.26 maxrss_kb 255088
+DONE

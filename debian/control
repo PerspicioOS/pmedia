@@ -1,0 +1,57 @@
+Source: audire
+Section: video
+Priority: optional
+Maintainer: Perspicio OS <contato@perspicio.invalid>
+Build-Depends: debhelper-compat (= 13),
+               cmake (>= 3.21),
+               ninja-build,
+               pkgconf,
+               qt6-base-dev (>= 6.7),
+               qt6-declarative-dev (>= 6.7),
+               qt6-declarative-dev-tools (>= 6.7),
+               libmpv-dev (>= 0.38),
+               libavformat-dev,
+               libavcodec-dev,
+               libavutil-dev,
+               libqt6sql6-sqlite,
+               ffmpeg <!nocheck>,
+               qml6-module-perspicio-ui (>= 0.1.0)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/PerspicioOS/audire
+Vcs-Git: https://github.com/PerspicioOS/audire.git
+
+Package: audire
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends},
+         libqt6sql6-sqlite,
+         qml6-module-qtquick,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts,
+         qml6-module-qtquick-window,
+         qml6-module-qtquick-templates,
+         qml6-module-qtquick-dialogs,
+         qml6-module-qtquick-shapes,
+         qml6-module-qtquick-effects,
+         qml6-module-qtqml-workerscript,
+         qml6-module-perspicio-ui (>= 0.1.0),
+         qml6-module-perspicio-ui (<< 0.2~),
+         qt6-svg-plugins
+Recommends: breeze-icon-theme, pipewire-pulse | pulseaudio,
+            intel-media-va-driver | va-driver-all
+Description: Audire - reprodutor universal de mídia do Perspicio OS
+ Native, lightweight and minimalist universal media player for Perspicio OS.
+ Listen. Watch. Experience.
+ .
+ Um só aplicativo para músicas, gravações, podcasts, audiolivros, vídeos e
+ filmes guardados no computador: biblioteca musical local (artistas,
+ álbuns, gêneros, pastas, favoritos, listas M3U/M3U8/PLS), interface que se
+ adapta sozinha a áudio e vídeo, reprodução sem intervalos, ReplayGain,
+ equalizador opcional de 10 bandas, minirreprodutor, legendas, faixas de
+ áudio, capítulos, retomada de onde parou e decodificação por hardware
+ (VA-API). Integração MPRIS com as teclas multimídia e o KDE Plasma.
+ .
+ O motor de reprodução é a libmpv do Debian (FFmpeg). Sem anúncios, sem
+ rastreamento, sem contas, funciona sem internet e nunca altera os
+ arquivos. Instalar o Audire não remove nem substitui outros reprodutores
+ e não muda os aplicativos padrão.

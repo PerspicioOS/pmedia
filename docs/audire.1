@@ -1,0 +1,54 @@
+.TH AUDIRE 1 "dezembro de 2026" "Audire 0.1.0" "Perspicio OS"
+.SH NOME
+audire \- reprodutor universal de mídia do Perspicio OS
+.SH SINOPSE
+.B audire
+[\fIopções\fR] [\fIarquivos\fR|\fIpastas\fR|\fIlistas\fR...]
+.SH DESCRIÇÃO
+Audire toca músicas, gravações, podcasts, audiolivros, vídeos e filmes
+guardados no computador, num só aplicativo. Listen. Watch. Experience.
+.PP
+Com o Audire já aberto, os arquivos são entregues à janela existente.
+Pastas são abertas com todos os arquivos de áudio e vídeo de dentro delas
+(em ordem natural); listas M3U, M3U8 e PLS são lidas pelo Audire e só
+arquivos locais entram na fila.
+.SH OPÇÕES
+.TP
+.BR \-q ", " \-\-enqueue
+Só acrescenta à fila do Audire aberto, sem interromper o que está tocando.
+.TP
+.BR \-n ", " \-\-new\-instance
+Abre uma janela separada.
+.TP
+.B \-\-allow\-root
+Permite abrir como administrador (não recomendado).
+.TP
+.BR \-h ", " \-\-help
+Mostra a ajuda.
+.TP
+.BR \-v ", " \-\-version
+Mostra a versão.
+.SH ARQUIVOS
+.TP
+.I ~/.config/Perspicio/Audire.conf
+Configurações.
+.TP
+.I ~/.local/share/audire/library.db
+Índice da biblioteca, favoritos e listas.
+.TP
+.I ~/.local/state/audire/state.db
+Posições de retomada, recentes e a última fila.
+.TP
+.I ~/.cache/audire/covers/
+Miniaturas das capas.
+.PP
+Apagar esses arquivos nunca apaga músicas nem vídeos.
+.SH EXEMPLOS
+.nf
+audire musica.flac
+audire filme.mkv
+audire musica1.mp3 musica2.flac
+audire ~/Músicas/Álbum
+.fi
+.SH LICENÇA
+MIT. Veja /usr/share/doc/audire/copyright.

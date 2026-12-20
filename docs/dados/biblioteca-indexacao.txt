@@ -1,0 +1,12 @@
+N=10 run 1 FULL index_ms 416 added 1000 updated 0 removed 0 tracks 1000 rss_kb_delta 6144
+N=10 run 1 RESCAN index_ms 5 added 0 updated 0 removed 0 tracks 1000 rss_kb_delta 608
+N=10 run 2 FULL index_ms 408 added 1000 updated 0 removed 0 tracks 1000 rss_kb_delta 6192
+N=10 run 2 RESCAN index_ms 6 added 0 updated 0 removed 0 tracks 1000 rss_kb_delta 528
+N=10 run 3 FULL index_ms 424 added 1000 updated 0 removed 0 tracks 1000 rss_kb_delta 6160
+N=10 run 3 RESCAN index_ms 8 added 0 updated 0 removed 0 tracks 1000 rss_kb_delta 612
+N=100 run 1 FULL index_ms 4411 added 10000 updated 0 removed 0 tracks 10000 rss_kb_delta 9312
+N=100 run 1 RESCAN index_ms 58 added 0 updated 0 removed 0 tracks 10000 rss_kb_delta 4828
+N=100 run 2 FULL index_ms 4630 added 10000 updated 0 removed 0 tracks 10000 rss_kb_delta 9272
+N=100 run 2 RESCAN index_ms 84 added 0 updated 0 removed 0 tracks 10000 rss_kb_delta 4848
+N=100 run 3 FULL index_ms 4323 added 10000 updated 0 removed 0 tracks 10000 rss_kb_delta 9284
+N=100 run 3 RESCAN index_ms 71 added 0 updated 0 removed 0 tracks 10000 rss_kb_delta 4844

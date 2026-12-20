@@ -1,0 +1,12 @@
+audire (0.1.0) unstable; urgency=medium
+
+  * Primeira versão do Audire, reprodutor universal de mídia do Perspicio OS.
+  * Motor libmpv único para áudio e vídeo, com opções de segurança (sem
+    scripts, sem configuração externa, sem rede vinda de arquivos locais).
+  * Biblioteca musical em SQLite, indexação incremental em segundo plano.
+  * Interface adaptativa (inicial, áudio, vídeo) com a Perspicio UI.
+  * Fila única, listas M3U/M3U8/PLS, reprodução sem intervalos, ReplayGain,
+    equalizador de 10 bandas, minirreprodutor, legendas, retomada.
+  * MPRIS 2, inibição de suspensão, instância única, .desktop e AppStream.
+
+ -- Perspicio OS <contato@perspicio.invalid>  Sun, 20 Dec 2026 12:00:00 -0300

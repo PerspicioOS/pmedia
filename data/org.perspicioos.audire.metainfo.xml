@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Perspicio OS -->
+<component type="desktop-application">
+  <id>org.perspicioos.audire</id>
+  <launchable type="desktop-id">audire.desktop</launchable>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Audire</name>
+  <summary>Native, lightweight and minimalist universal media player for Perspicio OS</summary>
+  <summary xml:lang="pt-BR">Reprodutor de mídia nativo, leve e minimalista do Perspicio OS</summary>
+  <developer id="org.perspicioos">
+    <name>Perspicio OS</name>
+  </developer>
+  <description>
+    <p>Audire — Listen. Watch. Experience. One application for music, recordings, podcasts, audiobooks, videos and movies stored on your computer.</p>
+    <p xml:lang="pt-BR">Audire — Listen. Watch. Experience. Um só aplicativo para músicas, gravações, podcasts, audiolivros, vídeos e filmes guardados no computador.</p>
+    <ul>
+      <li>Local music library with artists, albums, genres, folders, favorites and playlists (M3U, M3U8, PLS)</li>
+      <li>Interface that adapts by itself to audio and video, even inside the same queue</li>
+      <li>Gapless playback, ReplayGain, optional 10-band equalizer and mini player</li>
+      <li>Subtitles (SRT, ASS, SSA, VTT, embedded), audio tracks, chapters, resume where you stopped</li>
+      <li>Hardware video decoding (VA-API) with software fallback</li>
+      <li>MPRIS integration: media keys and the KDE Plasma media widget</li>
+    </ul>
+    <p>No ads, no tracking, no accounts, no cloud. Works fully offline and never changes your files.</p>
+  </description>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Player</category>
+  </categories>
+  <url type="homepage">https://github.com/PerspicioOS/audire</url>
+  <url type="bugtracker">https://github.com/PerspicioOS/audire/issues</url>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>audire</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-12-20">
+      <description>
+        <p>First version.</p>
+      </description>
+    </release>
+  </releases>
+</component>
