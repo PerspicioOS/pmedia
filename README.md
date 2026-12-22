@@ -9,7 +9,7 @@ podcasts, audiolivros, vídeos, filmes, séries e documentários guardados no co
 interface se adapta sozinha ao que está tocando — inclusive numa fila que mistura músicas e
 vídeos — e segue a Perspicio UI (Liquid Glass, temas claro e escuro, cor de destaque do sistema).
 
-- Versão: 0.1.1 · Licença do código: MIT · Repositório: https://github.com/PerspicioOS/pmedia
+- Versão: 0.1.2 · Licença do código: MIT · Repositório: https://github.com/PerspicioOS/pmedia
 - Referência: Debian 13 Trixie, KDE Plasma 6 com Wayland
 - Tecnologia: C++17, Qt 6 (Qt Quick/QML), CMake, libmpv, FFmpeg (libavformat), SQLite (Qt SQL), D-Bus
 
@@ -33,7 +33,7 @@ O PMedia usa a Perspicio UI instalada no sistema. Instale-a antes (na pasta do `
 
 ```sh
 ./build-deb.sh                                  # instala as dependências e gera o .deb
-sudo apt install ../pmedia_0.1.1_amd64.deb
+sudo apt install ../pmedia_0.1.2_amd64.deb
 ```
 
 Para desenvolvimento, sem pacote:
@@ -97,7 +97,7 @@ Tudo pode ser limpo pelas Configurações; isso nunca apaga arquivos pessoais.
 O PMedia é o antigo Audire, com outro nome. Instale o pacote novo por cima, sem desinstalar o antigo: ele substitui o `audire` sozinho. Feche o
 Audire antes, para que as últimas alterações dele entrem na cópia.
 
-    sudo apt install ../pmedia_0.1.1_amd64.deb
+    sudo apt install ../pmedia_0.1.2_amd64.deb
 
 Na primeira abertura, o PMedia **copia** os dados do Audire:
 

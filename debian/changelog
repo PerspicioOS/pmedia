@@ -1,3 +1,10 @@
+pmedia (0.1.2) unstable; urgency=medium
+
+  * Restore source and release traceability.
+  * Corrective release without functional changes.
+
+ -- Perspicio OS <contato@perspicio.invalid>  Tue, 22 Dec 2026 14:00:56 -0300
+
 pmedia (0.1.1) unstable; urgency=medium
 
   * O Audire agora se chama PMedia: nome, executável, pacote, atalho, AppStream,
