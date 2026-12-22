@@ -32,7 +32,7 @@ constexpr int kBatch = 200;
 LibraryScanner::LibraryScanner(const QString &databaseFile, QObject *parent)
     : QObject(parent)
     , m_dbFile(databaseFile)
-    , m_connection(QStringLiteral("audire-scanner-%1").arg(quintptr(this)))
+    , m_connection(QStringLiteral("pmedia-scanner-%1").arg(quintptr(this)))
 {
 }
 
@@ -214,7 +214,7 @@ void LibraryScanner::scan(const QStringList &folders, bool full)
             else
                 ++updated;
         } else {
-            qWarning("Audire: falha ao indexar %s: %s", qPrintable(c.path), qPrintable(upsert.lastError().text()));
+            qWarning("PMedia: falha ao indexar %s: %s", qPrintable(c.path), qPrintable(upsert.lastError().text()));
         }
         if (++inBatch >= kBatch)
             commitBatch();

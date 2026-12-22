@@ -26,7 +26,7 @@ Mpris::Mpris(PlaybackController *controller, QObject *parent)
     if (!bus.isConnected())
         return;
     // Uma segunda janela (--new-instance) ganha um nome próprio, como pede a especificação
-    m_service = QStringLiteral("org.mpris.MediaPlayer2.audire");
+    m_service = QStringLiteral("org.mpris.MediaPlayer2.pmedia");
     if (!bus.registerService(m_service)) {
         m_service += QStringLiteral(".instance%1").arg(QCoreApplication::applicationPid());
         if (!bus.registerService(m_service))
@@ -158,7 +158,7 @@ QDBusObjectPath MprisPlayer::trackId() const
     const QVariantMap cur = m_c->current();
     if (cur.isEmpty())
         return QDBusObjectPath(QStringLiteral("/org/mpris/MediaPlayer2/TrackList/NoTrack"));
-    return QDBusObjectPath(QStringLiteral("/org/perspicio/audire/track/%1").arg(cur.value(QStringLiteral("uid")).toULongLong()));
+    return QDBusObjectPath(QStringLiteral("/org/perspicio/pmedia/track/%1").arg(cur.value(QStringLiteral("uid")).toULongLong()));
 }
 
 QVariantMap MprisPlayer::metadata() const

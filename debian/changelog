@@ -1,3 +1,17 @@
+pmedia (0.1.1) unstable; urgency=medium
+
+  * O Audire agora se chama PMedia: nome, executável, pacote, atalho, AppStream,
+    MPRIS, manual e módulo QML. Interface, funções, ícone e licença não mudaram.
+  * Na primeira abertura, copia do Audire as configurações, a biblioteca, os
+    favoritos, as listas, a retomada, os recentes e a fila. Os originais são
+    mantidos; as miniaturas das capas são refeitas conforme o uso.
+  * O pacote substitui o audire sozinho (Conflicts/Replaces/Provides), sem
+    desinstalação manual. As associações de arquivos passam para o PMedia.
+  * audire.desktop (oculto) e o comando audire continuam como ponte.
+  * CMake: os testes e o bench só entram se as pastas existirem no código.
+
+ -- Perspicio OS <contato@perspicio.invalid>  Mon, 21 Dec 2026 11:00:00 -0300
+
 audire (0.1.0) unstable; urgency=medium
 
   * Primeira versão do Audire, reprodutor universal de mídia do Perspicio OS.

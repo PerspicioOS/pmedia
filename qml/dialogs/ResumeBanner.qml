@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Perspicio OS
 import QtQuick
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // "Continuar de onde parou?" — aparece quando um vídeo, filme ou audiolivro é reaberto. O
@@ -31,7 +31,7 @@ GlassPanel {
             color: Theme.accent
         }
         Text {
-            text: banner.shown ? qsTr("Continuar de %1?").arg(AudireApp.formatTime(banner.offer.positionMs / 1000)) : ""
+            text: banner.shown ? qsTr("Continuar de %1?").arg(PMediaApp.formatTime(banner.offer.positionMs / 1000)) : ""
             color: Theme.text
             font.pixelSize: Theme.fontBody
         }

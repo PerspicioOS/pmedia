@@ -1,4 +1,7 @@
-# Audire 0.1.0 — Escolha do motor multimídia
+# PMedia 0.1.1 — Escolha do motor multimídia
+
+> Relatório feito na versão 0.1.0, quando o aplicativo se chamava Audire. A 0.1.1 muda só a identidade
+> (nome PMedia); as capturas de tela e os números são daquela versão.
 
 **Decisão: libmpv (biblioteca do mpv), um único motor para áudio e vídeo.**
 
@@ -34,7 +37,7 @@ existe desde a libmpv 0.38 (Debian tem 0.40).
    áudio para o equalizador e a normalização, libass, capítulos, rotação, zoom, ajustes de
    imagem, captura de quadro, faixas de áudio/vídeo/legenda, dispositivo de saída.
 3. **Verificação do hardware**: `hwdec-current` diz o método realmente em uso (item 24), e o
-   Audire mostra isso nas Informações técnicas e nas Configurações.
+   PMedia mostra isso nas Informações técnicas e nas Configurações.
 4. **Controle de segurança fino**: dá para desligar configuração externa, scripts, yt-dlp,
    referências e protocolos de rede, e isso foi testado.
 5. **Eficiência medida**: mesma CPU que o mpv de linha de comando nos mesmos arquivos.
@@ -56,10 +59,10 @@ libmpv nesse ponto).
 
 ## Licença: o ponto que precisa da sua decisão
 
-Detalhes em `LICENCIAMENTO.md`. Resumo: o código do Audire continua MIT, mas a libmpv e o FFmpeg
+Detalhes em `LICENCIAMENTO.md`. Resumo: o código do PMedia continua MIT, mas a libmpv e o FFmpeg
 **do Debian** incluem partes GPL, então o **binário instalado, como conjunto**, segue a GPL-2+.
 Isso não conflita com o software livre do Perspicio, mas significa que um derivado proprietário
-pode reaproveitar o código do Audire e não pode distribuir esse conjunto com a libmpv do Debian;
+pode reaproveitar o código do PMedia e não pode distribuir esse conjunto com a libmpv do Debian;
 precisaria de uma libmpv compilada com `-Dgpl=false` e de um FFmpeg sem `--enable-gpl` (ambos
 LGPL), ou de outro motor. Para facilitar isso, o motor fica isolado em `src/engine/` (três
 arquivos).

@@ -59,8 +59,8 @@ public:
     bool canSetFullscreen() const { return false; }
     bool fullscreen() const { return false; }
     bool hasTrackList() const { return false; }
-    QString identity() const { return QStringLiteral("Audire"); }
-    QString desktopEntry() const { return QStringLiteral("audire"); }
+    QString identity() const { return QStringLiteral("PMedia"); }
+    QString desktopEntry() const { return QStringLiteral("pmedia"); }
     QStringList supportedUriSchemes() const { return {QStringLiteral("file")}; }
     QStringList supportedMimeTypes() const;
 

@@ -32,7 +32,7 @@ QString SingleInstance::socketPath()
     QString dir = qEnvironmentVariable("XDG_RUNTIME_DIR");
     if (dir.isEmpty() || !QDir(dir).exists())
         dir = QDir::tempPath();
-    return dir + QStringLiteral("/audire-%1.socket").arg(::getuid());
+    return dir + QStringLiteral("/pmedia-%1.socket").arg(::getuid());
 }
 
 bool SingleInstance::sendToRunning(const QStringList &files, bool enqueue)

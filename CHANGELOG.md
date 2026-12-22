@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1 — 2026-12-21
+
+O Audire agora se chama **PMedia**. Só a identidade mudou; interface, funções e ícone são os mesmos.
+
+- Executável, pacote, `.desktop`, AppStream, MPRIS, manual e módulo QML com o nome `pmedia`/`PMedia`.
+- Configurações, biblioteca, favoritos, listas, retomada, recentes e fila do Audire são copiados na
+  primeira abertura.
+- O pacote substitui o `audire` sozinho; associações de arquivos passam para o PMedia.
+- CMake: testes e bench só são compilados se as pastas existirem no código.
+
 ## 0.1.0 — 2026-12-20
 
 Primeira versão.

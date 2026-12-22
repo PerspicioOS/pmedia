@@ -4,7 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Estado inicial: limpo, sem anúncios, sem "descubra", sem contas. Só o que leva a tocar algo
@@ -86,14 +86,14 @@ Item {
 
             Image {
                 Layout.alignment: Qt.AlignHCenter
-                source: "qrc:/audire/icons/audire.svg"
+                source: "qrc:/pmedia/icons/pmedia.svg"
                 sourceSize: Qt.size(96, 96)
                 Accessible.ignored: true
             }
             Text {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 14
-                text: "Audire"
+                text: "PMedia"
                 color: Theme.text
                 font.pixelSize: 26
                 font.weight: Font.DemiBold
@@ -166,9 +166,9 @@ Item {
                     Layout.fillWidth: true
                     implicitHeight: 48
                     title: recentRow.modelData.title !== "" ? recentRow.modelData.title : recentRow.modelData.path.split("/").pop()
-                    subtitle: AudireApp.displayPath(recentRow.modelData.path.substring(0, recentRow.modelData.path.lastIndexOf("/")))
+                    subtitle: PMediaApp.displayPath(recentRow.modelData.path.substring(0, recentRow.modelData.path.lastIndexOf("/")))
                     path: recentRow.modelData.kind === 2 ? "" : recentRow.modelData.path
-                    missing: !AudireApp.fileExists(recentRow.modelData.path)
+                    missing: !PMediaApp.fileExists(recentRow.modelData.path)
                     onClicked: activated()
                     onActivated: {
                         if (missing) Player.removeRecent(recentRow.modelData.path)

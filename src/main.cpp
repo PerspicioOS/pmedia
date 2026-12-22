@@ -21,6 +21,7 @@
 
 #include "app/application.h"
 #include "app/inhibitor.h"
+#include "app/legacymigration.h"
 #include "app/library.h"
 #include "app/mpris.h"
 #include "app/playbackcontroller.h"
@@ -58,34 +59,34 @@ QString resolvePath(const QString &arg)
 
 int main(int argc, char *argv[])
 {
-    // 1) Linha de comando, sem interface: "audire --help" e "audire --version" funcionam sem tela
+    // 1) Linha de comando, sem interface: "pmedia --help" e "pmedia --version" funcionam sem tela
     QStringList files;
     bool enqueue = false;
     bool newInstance = false;
     {
         QCoreApplication core(argc, argv);
-        core.setApplicationName(QStringLiteral("Audire"));
-        core.setApplicationVersion(QStringLiteral(AUDIRE_VERSION));
+        core.setApplicationName(QStringLiteral("PMedia"));
+        core.setApplicationVersion(QStringLiteral(PMEDIA_VERSION));
 
         QCommandLineParser parser;
         parser.setApplicationDescription(QStringLiteral(
-            "Audire - reprodutor de mídia do Perspicio OS\n"
+            "PMedia - reprodutor de mídia do Perspicio OS\n"
             "Listen. Watch. Experience.\n\n"
             "Exemplos:\n"
-            "  audire\n"
-            "  audire musica.flac\n"
-            "  audire filme.mkv\n"
-            "  audire musica1.mp3 musica2.flac\n"
-            "  audire ~/Músicas/Álbum\n"
-            "  audire --enqueue outra.opus"));
+            "  pmedia\n"
+            "  pmedia musica.flac\n"
+            "  pmedia filme.mkv\n"
+            "  pmedia musica1.mp3 musica2.flac\n"
+            "  pmedia ~/Músicas/Álbum\n"
+            "  pmedia --enqueue outra.opus"));
         const QCommandLineOption helpOption = parser.addHelpOption();
         const QCommandLineOption versionOption = parser.addVersionOption();
         const QCommandLineOption enqueueOption({QStringLiteral("q"), QStringLiteral("enqueue")},
-            QStringLiteral("Só acrescenta à fila do Audire aberto, sem interromper o que está tocando."));
+            QStringLiteral("Só acrescenta à fila do PMedia aberto, sem interromper o que está tocando."));
         const QCommandLineOption newInstanceOption({QStringLiteral("n"), QStringLiteral("new-instance")},
-            QStringLiteral("Abre uma janela separada, mesmo com o Audire já aberto."));
+            QStringLiteral("Abre uma janela separada, mesmo com o PMedia já aberto."));
         const QCommandLineOption rootOption(QStringLiteral("allow-root"),
-            QStringLiteral("Permite abrir o Audire como administrador (root). Não recomendado."));
+            QStringLiteral("Permite abrir o PMedia como administrador (root). Não recomendado."));
         parser.addOption(enqueueOption);
         parser.addOption(newInstanceOption);
         parser.addOption(rootOption);
@@ -93,7 +94,7 @@ int main(int argc, char *argv[])
                                      QStringLiteral("Arquivos de áudio ou vídeo, pastas ou listas (M3U, M3U8, PLS)."),
                                      QStringLiteral("[arquivos…]"));
         if (!parser.parse(core.arguments())) {
-            QTextStream(stderr) << parser.errorText() << "\nUse audire --help para ver as opções.\n";
+            QTextStream(stderr) << parser.errorText() << "\nUse pmedia --help para ver as opções.\n";
             return 2;
         }
         if (parser.isSet(helpOption))
@@ -101,13 +102,13 @@ int main(int argc, char *argv[])
         if (parser.isSet(versionOption))
             parser.showVersion();
         if (::geteuid() == 0 && !parser.isSet(rootOption)) {
-            QTextStream(stderr) << "O Audire não deve ser aberto como administrador (root).\n";
+            QTextStream(stderr) << "O PMedia não deve ser aberto como administrador (root).\n";
             return 1;
         }
         for (const QString &a : parser.positionalArguments()) {
             const QString p = resolvePath(a);
             if (!QFileInfo::exists(p)) {
-                QTextStream(stderr) << "audire: «" << a << "» não existe.\n";
+                QTextStream(stderr) << "pmedia: «" << a << "» não existe.\n";
                 continue;
             }
             files << p;
@@ -115,7 +116,7 @@ int main(int argc, char *argv[])
         enqueue = parser.isSet(enqueueOption);
         newInstance = parser.isSet(newInstanceOption);
 
-        // Já existe um Audire aberto? Entrega os arquivos para ele.
+        // Já existe um PMedia aberto? Entrega os arquivos para ele.
         if (!newInstance && SingleInstance::sendToRunning(files, enqueue))
             return 0;
     }
@@ -124,12 +125,12 @@ int main(int argc, char *argv[])
     // O vídeo é desenhado pela libmpv com OpenGL, direto numa textura do Qt Quick
     QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("Audire"));
+    app.setApplicationName(QStringLiteral("PMedia"));
     app.setOrganizationName(QStringLiteral("Perspicio"));
-    app.setApplicationDisplayName(QStringLiteral("Audire"));
-    app.setApplicationVersion(QStringLiteral(AUDIRE_VERSION));
-    QGuiApplication::setDesktopFileName(QStringLiteral("audire"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("audire"), QIcon(QStringLiteral(":/audire/icons/audire.svg"))));
+    app.setApplicationDisplayName(QStringLiteral("PMedia"));
+    app.setApplicationVersion(QStringLiteral(PMEDIA_VERSION));
+    QGuiApplication::setDesktopFileName(QStringLiteral("pmedia"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("pmedia"), QIcon(QStringLiteral(":/pmedia/icons/pmedia.svg"))));
     // A libmpv exige o separador decimal "." (o Qt ajusta o idioma ao criar o aplicativo)
     std::setlocale(LC_NUMERIC, "C");
 
@@ -138,6 +139,10 @@ int main(int argc, char *argv[])
     if (QIcon::themeName().isEmpty() || QIcon::themeName() == QLatin1String("hicolor"))
         QIcon::setThemeName(QStringLiteral("breeze"));
     QIcon::setFallbackThemeName(QStringLiteral("hicolor"));
+
+    // Dados e associações do Audire (nome antigo), antes de abrir configurações e bancos
+    LegacyMigration::fileAssociations();
+    LegacyMigration::userData();
 
     // Ordem de criação = ordem inversa de destruição: o QML (e a superfície de vídeo) some antes
     // do motor, e o motor antes dos bancos de dados
@@ -150,11 +155,11 @@ int main(int argc, char *argv[])
                                                                         : QStringLiteral("auto-safe");
     MpvPlayer engine(engineOptions);
     if (!engine.isValid()) {
-        QTextStream(stderr) << "audire: o motor de reprodução (libmpv) não pôde ser iniciado.\n";
+        QTextStream(stderr) << "pmedia: o motor de reprodução (libmpv) não pôde ser iniciado.\n";
         return 1;
     }
     PlaybackController controller(&engine, &state);
-    AudireApp audireApp(nullptr);
+    PMediaApp pmediaApp(nullptr);
     Mpris mpris(&controller);
     Inhibitor inhibitor(&controller);
 
@@ -169,9 +174,9 @@ int main(int argc, char *argv[])
                 controller.open(list, true);
         }
         if (!onlyEnqueue || list.isEmpty())
-            audireApp.raiseMainWindow();
+            pmediaApp.raiseMainWindow();
     });
-    QObject::connect(&mpris, &Mpris::raiseRequested, &audireApp, &AudireApp::raiseMainWindow);
+    QObject::connect(&mpris, &Mpris::raiseRequested, &pmediaApp, &PMediaApp::raiseMainWindow);
     QObject::connect(&mpris, &Mpris::quitRequested, &app, &QCoreApplication::quit);
 
     // Desligar o computador ou encerrar a sessão: salva a fila e a posição antes de sair
@@ -196,12 +201,12 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine qml;
     qml.addImageProvider(QStringLiteral("icon"), new IconProvider);
     qml.addImageProvider(QStringLiteral("cover"), new CoverProvider);
-    audireApp.setEngine(&qml);
-    qml.loadFromModule("Audire", "Main");
+    pmediaApp.setEngine(&qml);
+    qml.loadFromModule("PMedia", "Main");
     if (qml.rootObjects().isEmpty())
         return 1;
     auto *window = qobject_cast<QQuickWindow *>(qml.rootObjects().constFirst());
-    audireApp.setMainWindow(window);
+    pmediaApp.setMainWindow(window);
 
     // Arquivos da linha de comando: só depois do primeiro quadro, quando a superfície de vídeo
     // (contexto de renderização da libmpv) já existe. Antes disso o motor não teria onde
@@ -222,13 +227,13 @@ int main(int argc, char *argv[])
     if (settings.scanOnStartup() && !library.folders().isEmpty())
         QTimer::singleShot(4000, &library, [&library] { library.rescan(false); });
 
-    // Medições (docs/DESEMPENHO.md): AUDIRE_BENCH_PROBE=frame imprime o instante do primeiro
+    // Medições (docs/DESEMPENHO.md): PMEDIA_BENCH_PROBE=frame imprime o instante do primeiro
     // quadro; =playing, do início da reprodução do arquivo passado na linha de comando
-    const QByteArray probe = qgetenv("AUDIRE_BENCH_PROBE");
+    const QByteArray probe = qgetenv("PMEDIA_BENCH_PROBE");
     if (!probe.isEmpty() && window) {
         auto finish = [] {
             QTextStream(stdout) << "PROBE " << QDateTime::currentMSecsSinceEpoch() << Qt::endl;
-            QTimer::singleShot(qEnvironmentVariableIntValue("AUDIRE_BENCH_LINGER"), qApp, &QCoreApplication::quit);
+            QTimer::singleShot(qEnvironmentVariableIntValue("PMEDIA_BENCH_LINGER"), qApp, &QCoreApplication::quit);
         };
         if (probe == "playing") {
             QObject::connect(&engine, &MpvPlayer::playbackRestarted, qApp, finish, Qt::SingleShotConnection);

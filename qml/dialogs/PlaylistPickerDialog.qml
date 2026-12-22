@@ -4,7 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Escolher a lista que vai receber as músicas (ou criar uma nova)

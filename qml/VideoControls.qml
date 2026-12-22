@@ -4,7 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Barra flutuante dos vídeos (GlassPanel em forma de pílula). O vidro fica só nos controles: a
@@ -170,7 +170,7 @@ GlassPanel {
             GlassMenuItem { text: qsTr("Maior"); onTriggered: Settings.subtitleSize = Settings.subtitleSize + 4 }
             GlassMenuItem { text: qsTr("Menor"); onTriggered: Settings.subtitleSize = Settings.subtitleSize - 4 }
         }
-        GlassMenuItem { text: qsTr("Aparência das legendas…"); onTriggered: AudireApp.openSettings("subtitles") }
+        GlassMenuItem { text: qsTr("Aparência das legendas…"); onTriggered: PMediaApp.openSettings("subtitles") }
     }
 
     // ---------- Áudio ----------
@@ -201,7 +201,7 @@ GlassPanel {
                 required property int index
                 text: bar.check(Player.engine.chapter === chapterItem.index)
                       + (chapterItem.modelData.title !== "" ? chapterItem.modelData.title : qsTr("Capítulo %1").arg(chapterItem.index + 1))
-                      + "   " + AudireApp.formatTime(chapterItem.modelData.time)
+                      + "   " + PMediaApp.formatTime(chapterItem.modelData.time)
                 onTriggered: Player.engine.chapter = chapterItem.index
             }
             onObjectAdded: (index, object) => chapterMenu.insertItem(index, object)

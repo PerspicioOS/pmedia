@@ -1,15 +1,15 @@
-# Audire
+# PMedia
 
 **Listen. Watch. Experience.**
 
 Native, lightweight and minimalist universal media player for Perspicio OS.
 
-O Audire é o quinto aplicativo nativo do Perspicio OS: um só programa para músicas, gravações,
+O PMedia é o quinto aplicativo nativo do Perspicio OS: um só programa para músicas, gravações,
 podcasts, audiolivros, vídeos, filmes, séries e documentários guardados no computador. A
 interface se adapta sozinha ao que está tocando — inclusive numa fila que mistura músicas e
 vídeos — e segue a Perspicio UI (Liquid Glass, temas claro e escuro, cor de destaque do sistema).
 
-- Versão: 0.1.0 · Licença do código: MIT · Repositório: https://github.com/PerspicioOS/audire
+- Versão: 0.1.1 · Licença do código: MIT · Repositório: https://github.com/PerspicioOS/pmedia
 - Referência: Debian 13 Trixie, KDE Plasma 6 com Wayland
 - Tecnologia: C++17, Qt 6 (Qt Quick/QML), CMake, libmpv, FFmpeg (libavformat), SQLite (Qt SQL), D-Bus
 
@@ -28,12 +28,12 @@ vídeos — e segue a Perspicio UI (Liquid Glass, temas claro e escuro, cor de d
 
 ## Compilar e instalar (Debian 13)
 
-O Audire usa a Perspicio UI instalada no sistema. Instale-a antes (na pasta do `perspicio-ui`:
+O PMedia usa a Perspicio UI instalada no sistema. Instale-a antes (na pasta do `perspicio-ui`:
 `./build-deb.sh && sudo apt install ../qml6-module-perspicio-ui_*.deb`).
 
 ```sh
 ./build-deb.sh                                  # instala as dependências e gera o .deb
-sudo apt install ../audire_0.1.0_amd64.deb
+sudo apt install ../pmedia_0.1.1_amd64.deb
 ```
 
 Para desenvolvimento, sem pacote:
@@ -44,23 +44,23 @@ sudo apt install cmake ninja-build pkgconf qt6-base-dev qt6-declarative-dev \
     libqt6sql6-sqlite ffmpeg qml6-module-qtquick-shapes qml6-module-qtquick-effects \
     qml6-module-qtquick-dialogs
 ./build.sh                                      # compila e roda os testes
-./build/audire
+./build/pmedia
 ```
 
-Instalar o Audire não muda o reprodutor padrão nem remove VLC, Elisa, Haruna ou Dragon Player.
-Para abrir músicas e vídeos pelo Fine: clique direito › Abrir com › Audire (ou Configurações do
+Instalar o PMedia não muda o reprodutor padrão nem remove VLC, Elisa, Haruna ou Dragon Player.
+Para abrir músicas e vídeos pelo Fine: clique direito › Abrir com › PMedia (ou Configurações do
 sistema › Aplicativos padrão). Desinstalar não apaga músicas, vídeos nem as suas configurações.
 
 ## Linha de comando
 
 ```sh
-audire                          # janela inicial
-audire musica.flac              # toca
-audire filme.mkv
-audire musica1.mp3 musica2.flac
-audire ~/Músicas/Álbum          # pasta inteira, em ordem natural
-audire --enqueue outra.opus     # só acrescenta à fila do Audire aberto
-audire --help | --version
+pmedia                          # janela inicial
+pmedia musica.flac              # toca
+pmedia filme.mkv
+pmedia musica1.mp3 musica2.flac
+pmedia ~/Músicas/Álbum          # pasta inteira, em ordem natural
+pmedia --enqueue outra.opus     # só acrescenta à fila do PMedia aberto
+pmedia --help | --version
 ```
 
 ## Atalhos
@@ -85,12 +85,35 @@ Teclas simples não valem enquanto você digita num campo de texto.
 
 | Arquivo | Conteúdo |
 |---|---|
-| `~/.config/Perspicio/Audire.conf` | Configurações |
-| `~/.local/share/audire/library.db` | Índice da biblioteca, favoritos, listas |
-| `~/.local/state/audire/state.db` | Posições de retomada, recentes, última fila |
-| `~/.cache/audire/covers/` | Miniaturas das capas |
+| `~/.config/Perspicio/PMedia.conf` | Configurações |
+| `~/.local/share/pmedia/library.db` | Índice da biblioteca, favoritos, listas |
+| `~/.local/state/pmedia/state.db` | Posições de retomada, recentes, última fila |
+| `~/.cache/pmedia/covers/` | Miniaturas das capas |
 
 Tudo pode ser limpo pelas Configurações; isso nunca apaga arquivos pessoais.
+
+## Vindo do Audire
+
+O PMedia é o antigo Audire, com outro nome. Instale o pacote novo por cima, sem desinstalar o antigo: ele substitui o `audire` sozinho. Feche o
+Audire antes, para que as últimas alterações dele entrem na cópia.
+
+    sudo apt install ../pmedia_0.1.1_amd64.deb
+
+Na primeira abertura, o PMedia **copia** os dados do Audire:
+
+| Antes | Agora |
+|---|---|
+| `~/.config/Perspicio/Audire.conf` | `~/.config/Perspicio/PMedia.conf` |
+| `~/.local/share/audire/library.db` | `~/.local/share/pmedia/library.db` |
+| `~/.local/state/audire/state.db` | `~/.local/state/pmedia/state.db` |
+
+Nada do Audire é apagado, e nada que o PMedia já tenha é sobrescrito. As miniaturas das capas são refeitas
+conforme o uso. As capturas de vídeo já feitas continuam em `~/Imagens/Audire`; as novas vão para
+`~/Imagens/PMedia`, a menos que você tenha escolhido outra pasta nas Configurações.
+
+As associações de arquivos (`mimeapps.list`) passam de `audire.desktop` para `pmedia.desktop`. O pacote
+mantém um `audire.desktop` oculto e o comando `audire` como ponte: imagens, documentos e atalhos fixados
+que ainda usem o nome antigo abrem o PMedia.
 
 ## Documentação
 
@@ -110,5 +133,5 @@ Tudo pode ser limpo pelas Configurações; isso nunca apaga arquivos pessoais.
 
 ## Licença
 
-Código do Audire: MIT (veja `LICENSE`). O pacote do Debian liga dinamicamente a libmpv e o FFmpeg
+Código do PMedia: MIT (veja `LICENSE`). O pacote do Debian liga dinamicamente a libmpv e o FFmpeg
 do sistema, que têm licenças próprias — veja [docs/LICENCIAMENTO.md](docs/LICENCIAMENTO.md).

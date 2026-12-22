@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 Perspicio OS (origem: Fine; o Audire acrescentou o sufixo "@dark")
+// Copyright (c) 2026 Perspicio OS (origem: Fine; o PMedia acrescentou o sufixo "@dark")
 #include "iconprovider.h"
 
 #include <QIcon>
@@ -15,7 +15,7 @@ QPixmap IconProvider::requestPixmap(const QString &id, QSize *size, const QSize 
                          ? requestedSize.width() : 64;
 
     // "nome@dark": o aplicativo está em tema escuro. Se o tema de ícones do sistema for claro
-    // (Plasma claro com o Audire forçado no escuro), usa a variante escura do mesmo tema, para
+    // (Plasma claro com o PMedia forçado no escuro), usa a variante escura do mesmo tema, para
     // os ícones monocromáticos não sumirem no fundo escuro. Roda na thread da interface.
     QString name = id;
     const bool dark = name.endsWith(QLatin1String("@dark"));

@@ -4,7 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Biblioteca musical: só indexa as pastas que o usuário escolheu, sem copiar nem mover nada.
@@ -126,7 +126,7 @@ Item {
             enabled: trackMenu.row < playlistView.count - 1
             onTriggered: Library.movePlaylistItem(lib.playlistId, trackMenu.row, trackMenu.row + 1)
         }
-        GlassMenuItem { visible: trackMenu.paths.length === 1; text: qsTr("Mostrar na pasta"); onTriggered: AudireApp.showInFolder(trackMenu.path) }
+        GlassMenuItem { visible: trackMenu.paths.length === 1; text: qsTr("Mostrar na pasta"); onTriggered: PMediaApp.showInFolder(trackMenu.path) }
         GlassMenuItem { visible: trackMenu.paths.length === 1; text: qsTr("Informações…"); onTriggered: lib.infoRequested(trackMenu.path) }
     }
 
@@ -181,7 +181,7 @@ Item {
             visible: lib.empty && lib.category !== "playlists" && lib.category !== "playlist"
             iconSource: "image://icon/folder-music"
             title: qsTr("Sua biblioteca está vazia")
-            message: qsTr("Escolha as pastas onde ficam suas músicas. O Audire só lê os arquivos: nada é copiado, movido ou alterado, e nenhuma outra pasta é examinada.")
+            message: qsTr("Escolha as pastas onde ficam suas músicas. O PMedia só lê os arquivos: nada é copiado, movido ou alterado, e nenhuma outra pasta é examinada.")
             actionText: qsTr("Adicionar pasta de músicas")
             onActionTriggered: lib.addFolderRequested()
         }
@@ -206,7 +206,7 @@ Item {
                     Layout.preferredWidth: 120
                     Layout.preferredHeight: 120
                     radius: Theme.itemRadius + 2
-                    source: lib.detail !== null && lib.detail.coverPath ? AudireApp.coverUrl(lib.detail.coverPath) : ""
+                    source: lib.detail !== null && lib.detail.coverPath ? PMediaApp.coverUrl(lib.detail.coverPath) : ""
                 }
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -223,7 +223,7 @@ Item {
                         Layout.fillWidth: true
                         text: {
                             let parts = [qsTr("%n música(s)", "", tracks.count)]
-                            if (tracks.totalDurationMs > 0) parts.push(AudireApp.formatDuration(tracks.totalDurationMs))
+                            if (tracks.totalDurationMs > 0) parts.push(PMediaApp.formatDuration(tracks.totalDurationMs))
                             if (lib.detail !== null && lib.detail.year > 0) parts.push(lib.detail.year)
                             return parts.join("  ·  ")
                         }
@@ -349,7 +349,7 @@ Item {
                         Layout.preferredHeight: width
                         radius: Theme.itemRadius
                         requestSize: 256
-                        source: AudireApp.coverUrl(cell.coverPath)
+                        source: PMediaApp.coverUrl(cell.coverPath)
                     }
                     Text {
                         Layout.fillWidth: true
@@ -406,7 +406,7 @@ Item {
                 title: grow.model.name !== "" ? grow.model.name
                      : grow.kind === "artist" ? qsTr("Artista desconhecido") : qsTr("Sem gênero")
                 subtitle: grow.kind === "artist" ? qsTr("%n álbum(ns)", "", parseInt(grow.model.subtitle)) + "  ·  " + qsTr("%n música(s)", "", grow.model.count)
-                        : grow.kind === "folder" ? AudireApp.displayPath(grow.model.subtitle) + "  ·  " + qsTr("%n música(s)", "", grow.model.count)
+                        : grow.kind === "folder" ? PMediaApp.displayPath(grow.model.subtitle) + "  ·  " + qsTr("%n música(s)", "", grow.model.count)
                         : qsTr("%n música(s)", "", grow.model.count)
                 path: grow.model.coverPath
                 onClicked: activated()

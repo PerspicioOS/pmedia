@@ -1,8 +1,8 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: Audire
+Upstream-Name: PMedia
 Upstream-Contact: Perspicio OS <contato@perspicio.invalid>
-Source: https://github.com/PerspicioOS/audire
-Comment: O código do Audire é MIT. O pacote binário depende (por ligação
+Source: https://github.com/PerspicioOS/pmedia
+Comment: O código do PMedia é MIT. O pacote binário depende (por ligação
  dinâmica) da libmpv e das bibliotecas do FFmpeg do Debian, que nesta
  distribuição são compiladas com componentes GPL; o programa instalado,
  em conjunto, é distribuído sob os termos da GPL-2+ por causa delas. O
@@ -17,7 +17,7 @@ Files: src/app/singleinstance.* src/ui/iconprovider.* qml/controls/SettingRow.qm
  qml/controls/SettingSwitch.qml qml/controls/OptionSelector.qml qml/controls/NumberStepper.qml
 Copyright: 2026 Perspicio OS
 License: MIT
-Comment: Copiados do Fine, do Vox e do Textus (mesmo autor, mesma licença).
+Comment: Copiados do Fine, do Vox e do PText (mesmo autor, mesma licença).
 
 License: MIT
  Permission is hereby granted, free of charge, to any person obtaining a

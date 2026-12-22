@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Perspicio OS
 import QtQuick
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Minirreprodutor: capa pequena, música, artista, anterior/reproduzir/próxima e volume quando

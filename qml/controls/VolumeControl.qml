@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Perspicio OS
 import QtQuick
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Volume: botão de silenciar e trilho. A roda do mouse sobre o controle também ajusta.

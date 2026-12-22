@@ -1,13 +1,16 @@
-# Audire 0.1.0 — Formatos efetivamente suportados
+# PMedia 0.1.1 — Formatos efetivamente suportados
+
+> Relatório feito na versão 0.1.0, quando o aplicativo se chamava Audire. A 0.1.1 muda só a identidade
+> (nome PMedia); as capturas de tela e os números são daquela versão.
 
 Só está marcado como **verificado** o que foi testado de verdade nesta versão: um arquivo de
 cada formato foi gerado pelo `ffmpeg`, identificado **pelo conteúdo** pela libavformat
-(`MetadataReader`) e **tocado** pela libmpv (`audirebench formats`: o tempo de reprodução precisa
+(`MetadataReader`) e **tocado** pela libmpv (`pmediabench formats`: o tempo de reprodução precisa
 avançar mais de 0,5 s sem erro). Resultado bruto em `docs/dados/formatos.tsv`.
 
 Ambiente da verificação: libmpv do mpv 0.42 com FFmpeg 9.1 (conda-forge), não a compilação do
 Debian 13 (libmpv 0.40, FFmpeg 7.1). Os decodificadores envolvidos existem nas duas versões, mas
-**repita a verificação no Debian** com `audirebench formats` (veja `DESEMPENHO.md`) antes de
+**repita a verificação no Debian** com `pmediabench formats` (veja `DESEMPENHO.md`) antes de
 publicar uma lista oficial.
 
 ## Áudio

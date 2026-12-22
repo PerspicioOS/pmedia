@@ -4,7 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Equalizador gráfico de 10 bandas, numa janela discreta aberta pelo menu (não ocupa a janela

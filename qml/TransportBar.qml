@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Perspicio OS
 import QtQuick
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Barra de reprodução na parte de baixo (tela inicial e biblioteca). Clicar na capa ou no nome

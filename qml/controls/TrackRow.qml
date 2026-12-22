@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Perspicio OS
 import QtQuick
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Uma linha de faixa (biblioteca, listas e fila): capa pequena ou número, título, artista e
@@ -64,7 +64,7 @@ Rectangle {
                 anchors.fill: parent
                 radius: 6
                 requestSize: 64
-                source: row.showCover && row.path !== "" ? AudireApp.coverUrl(row.path) : ""
+                source: row.showCover && row.path !== "" ? PMediaApp.coverUrl(row.path) : ""
             }
             Text {
                 visible: !row.showCover && !row.playing
@@ -117,7 +117,7 @@ Rectangle {
         }
 
         Text {
-            text: row.durationMs > 0 ? AudireApp.formatTime(row.durationMs / 1000) : ""
+            text: row.durationMs > 0 ? PMediaApp.formatTime(row.durationMs / 1000) : ""
             color: Theme.subtext
             font.pixelSize: Theme.fontSmall
             font.features: { "tnum": 1 }

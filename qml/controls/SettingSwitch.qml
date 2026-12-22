@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Perspicio OS
-// Cópia idêntica do componente do Vox 0.1.1 e do Textus 0.1.0 (qml/controls). Candidato à Perspicio UI: quando
+// Cópia idêntica do componente do Vox 0.1.1 e do PText 0.1.0 (qml/controls). Candidato à Perspicio UI: quando
 // entrar na biblioteca, este arquivo deve ser apagado (veja docs/PERSPICIO-UI.md).
 import QtQuick
 import Perspicio.UI
@@ -8,7 +8,7 @@ import Perspicio.UI
 // Botão de alternância (liga/desliga) das configurações.
 // CÓPIA LOCAL da proposta "ProposalSwitch" da Perspicio UI Gallery, que ainda aguarda aprovação
 // e por isso não está no módulo Perspicio.UI. Quando o componente entrar na biblioteca, este
-// arquivo deve ser apagado e o Audire passa a usar o da biblioteca (veja docs/PERSPICIO-UI.md).
+// arquivo deve ser apagado e o PMedia passa a usar o da biblioteca (veja docs/PERSPICIO-UI.md).
 // Diferença: emite toggled() quando o usuário muda (para gravar a preferência).
 Row {
     id: sw

@@ -1,4 +1,7 @@
-# Audire 0.1.0 — Dependências
+# PMedia 0.1.1 — Dependências
+
+> Relatório feito na versão 0.1.0, quando o aplicativo se chamava Audire. A 0.1.1 muda só a identidade
+> (nome PMedia); as capturas de tela e os números são daquela versão.
 
 ## Compilação (Debian 13)
 

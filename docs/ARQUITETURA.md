@@ -1,4 +1,7 @@
-# Audire 0.1.0 — Relatório de arquitetura
+# PMedia 0.1.1 — Relatório de arquitetura
+
+> Relatório feito na versão 0.1.0, quando o aplicativo se chamava Audire. A 0.1.1 muda só a identidade
+> (nome PMedia); as capturas de tela e os números são daquela versão.
 
 ## Visão geral
 
@@ -7,10 +10,10 @@
 │ Main.qml  HomePage  LibrarySidebar/LibraryPage  NowPlayingPage  VideoPage/Controls   │
 │ TransportBar  QueuePanel  MiniPlayer  SettingsWindow  EqualizerWindow  diálogos       │
 └───────▲──────────────▲──────────────▲───────────────▲─────────────────▲─────────────┘
-        │ Player       │ Library      │ Settings      │ AudireApp       │ MpvVideoItem
+        │ Player       │ Library      │ Settings      │ PMediaApp       │ MpvVideoItem
 ┌───────┴──────────────┴──────────────┴───────────────┴─────────────────┴─────────────┐
 │ src/app  PlaybackController · Library (+TracksModel, CategoryModel) · Settings       │
-│          AudireApp · Mpris · Inhibitor · SingleInstance        src/ui  CoverProvider │
+│          PMediaApp · Mpris · Inhibitor · SingleInstance        src/ui  CoverProvider │
 └───────▲──────────────────────────────▲─────────────────────────────────▲────────────┘
         │                              │                                 │
 ┌───────┴───────────── src/engine ─────┴──────┐  ┌──────────── src/core (sem interface) ┴──┐
@@ -21,9 +24,9 @@
                     │ libmpv                                │ libavformat (FFmpeg), Qt SQL
 ```
 
-Três camadas, como no Vox e no Textus:
+Três camadas, como no Vox e no PText:
 
-1. **`src/core`** — biblioteca estática `audirecore`, só Qt Core/Gui/Sql e libavformat. Nada de
+1. **`src/core`** — biblioteca estática `pmediacore`, só Qt Core/Gui/Sql e libavformat. Nada de
    QML. É o que os testes exercitam diretamente.
 2. **`src/engine`** — a única parte que inclui `<mpv/client.h>`. Trocar de motor (por exemplo
    por uma compilação LGPL da libmpv ou por outro motor) afeta só estes três arquivos.
@@ -52,16 +55,16 @@ Três camadas, como no Vox e no Textus:
 
 ### Abrir um arquivo
 
-`audire filme.mkv` → `main.cpp` converte o argumento em caminho absoluto (nada passa por shell)
-→ se houver um Audire aberto, `SingleInstance` entrega o caminho pelo soquete local
-(`$XDG_RUNTIME_DIR/audire-<uid>.socket`, JSON) → `PlaybackController::open()` → `makeItems()`
+`pmedia filme.mkv` → `main.cpp` converte o argumento em caminho absoluto (nada passa por shell)
+→ se houver um PMedia aberto, `SingleInstance` entrega o caminho pelo soquete local
+(`$XDG_RUNTIME_DIR/pmedia-<uid>.socket`, JSON) → `PlaybackController::open()` → `makeItems()`
 (pastas viram arquivos em ordem natural; listas são lidas pelo `PlaylistIO`; títulos vêm do índice
 quando a faixa já está na biblioteca) → `loadItem()`:
 
 1. se o tipo é desconhecido, a `libavformat` identifica **pelo conteúdo** (áudio × vídeo);
 2. o modo da interface muda já (`mode` = `audio` ou `video`), antes do primeiro quadro;
 3. retomada: se houver posição salva e o conteúdo for longo, o arquivo abre parado na posição
-   (opções por arquivo `start` e `pause`, montadas pelo Audire, nunca vindas do arquivo);
+   (opções por arquivo `start` e `pause`, montadas pelo PMedia, nunca vindas do arquivo);
 4. `MpvPlayer::load()` → `loadfile` com argumentos nomeados.
 
 No evento *arquivo carregado* o motor lê a lista de faixas **de forma síncrona** e o controlador
@@ -120,7 +123,7 @@ alocação de 256 MB e recusa acima de 12 000 px. O tom de cor do fundo é calcu
   atalhos e OSC do mpv desligados. Testado: um ".mp3" que é na verdade uma lista com
   `http://127.0.0.1:porta` e um `.m3u8` HLS local não fazem nenhuma conexão (`tst_engine`).
 - Caminhos chegam ao motor como dados (`mpv_command_node`), nunca como texto de opção. As opções
-  por arquivo são montadas pelo Audire com valores numéricos ou fixos e recusam `,` e `=`.
+  por arquivo são montadas pelo PMedia com valores numéricos ou fixos e recusam `,` e `=`.
 - Listas M3U/PLS: só arquivos locais; URLs e esquemas especiais (`edl://`, `av://`…) são descartados;
   limite de 10 MB e 100 000 entradas.
 - Metadados: texto truncado em 1024 caracteres, caracteres de controle removidos, `PlainText` na

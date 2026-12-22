@@ -117,7 +117,7 @@ private:
 #endif
         params << mpv_render_param{MPV_RENDER_PARAM_INVALID, nullptr};
         if (mpv_render_context_create(&m_ctx, m_handle, params.data()) < 0) {
-            qWarning("Audire: não foi possível criar a superfície de vídeo (OpenGL)");
+            qWarning("PMedia: não foi possível criar a superfície de vídeo (OpenGL)");
             m_ctx = nullptr;
             return;
         }

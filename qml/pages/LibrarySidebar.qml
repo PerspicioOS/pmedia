@@ -4,7 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Barra lateral da biblioteca (Sidebar da Perspicio UI, como a do Fine). Só aparece na
@@ -19,7 +19,7 @@ Sidebar {
     signal newPlaylist()
     signal importPlaylist()
 
-    title: "Audire"
+    title: "PMedia"
 
     component Cat: SidebarItem {
         id: item
@@ -54,7 +54,7 @@ Sidebar {
             acceptDrops: true
             onDropped: drop => {
                 const paths = []
-                for (const u of drop.urls) paths.push(AudireApp.urlToPath(u))
+                for (const u of drop.urls) paths.push(PMediaApp.urlToPath(u))
                 if (paths.length > 0) Library.addToPlaylist(pl.modelData.id, paths)
             }
         }

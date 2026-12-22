@@ -5,7 +5,7 @@
 #include <QString>
 #include <QStringList>
 
-// Tipos de arquivo que o Audire conhece.
+// Tipos de arquivo que o PMedia conhece.
 //
 // A extensão só serve como FILTRO RÁPIDO (para não abrir todo arquivo de uma pasta) e como
 // palpite inicial. Quem decide de verdade se um arquivo é áudio ou vídeo é o conteúdo: o

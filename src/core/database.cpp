@@ -17,14 +17,14 @@ QString xdgDir(const char *env, const QString &fallback)
     QString base = qEnvironmentVariable(env);
     if (base.isEmpty() || !QDir::isAbsolutePath(base))
         base = QDir::homePath() + fallback;
-    return base + QStringLiteral("/audire");
+    return base + QStringLiteral("/pmedia");
 }
 
 bool exec(QSqlDatabase &db, const char *sql)
 {
     QSqlQuery q(db);
     if (!q.exec(QString::fromLatin1(sql))) {
-        qWarning("Audire: erro no banco de dados: %s (%s)", sql, qPrintable(q.lastError().text()));
+        qWarning("PMedia: erro no banco de dados: %s (%s)", sql, qPrintable(q.lastError().text()));
         return false;
     }
     return true;
@@ -123,7 +123,7 @@ QSqlDatabase open(const QString &connectionName, const QString &file, const QStr
     db.setDatabaseName(file);
     db.setConnectOptions(QStringLiteral("QSQLITE_BUSY_TIMEOUT=5000"));
     if (!db.open()) {
-        qWarning("Audire: não foi possível abrir %s: %s", qPrintable(file), qPrintable(db.lastError().text()));
+        qWarning("PMedia: não foi possível abrir %s: %s", qPrintable(file), qPrintable(db.lastError().text()));
         return db;
     }
     exec(db, "PRAGMA journal_mode = WAL");

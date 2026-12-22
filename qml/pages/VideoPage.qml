@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Perspicio OS
 import QtQuick
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Camada da interface sobre o vídeo (a imagem em si é o MpvVideoItem da janela, por baixo).

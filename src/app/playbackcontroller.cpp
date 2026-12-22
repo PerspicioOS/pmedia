@@ -502,8 +502,8 @@ void PlaybackController::onFileStarted(qint64 entry)
 
 void PlaybackController::onFileLoaded(qint64 entry)
 {
-    if (qEnvironmentVariableIsSet("AUDIRE_DEBUG"))
-        qDebug("Audire: arquivo carregado (entrada %lld, atual %lld, modo %s)", entry, m_currentEntry, qPrintable(m_mode));
+    if (qEnvironmentVariableIsSet("PMEDIA_DEBUG"))
+        qDebug("PMedia: arquivo carregado (entrada %lld, atual %lld, modo %s)", entry, m_currentEntry, qPrintable(m_mode));
     if (entry != m_currentEntry)
         return;
     m_errorStreak = 0;
@@ -577,7 +577,7 @@ void PlaybackController::onFileEnded(qint64 entry, const QString &reason, const 
 }
 
 // Legendas locais com o nome do vídeo ("Filme.srt", "Filme.pt-BR.srt", "Filme.eng.ass").
-// O motor não abre arquivos vizinhos sozinho (access-references=no): o Audire procura só na pasta
+// O motor não abre arquivos vizinhos sozinho (access-references=no): o PMedia procura só na pasta
 // do vídeo e só arquivos de legenda. Nada é baixado da internet.
 void PlaybackController::loadSideSubtitles(const QString &videoPath)
 {
@@ -595,8 +595,8 @@ void PlaybackController::loadSideSubtitles(const QString &videoPath)
             continue;
         found << vi.absoluteDir().filePath(f);
     }
-    if (qEnvironmentVariableIsSet("AUDIRE_DEBUG"))
-        qDebug("Audire: legendas locais para %s: %d", qPrintable(base), int(found.size()));
+    if (qEnvironmentVariableIsSet("PMEDIA_DEBUG"))
+        qDebug("PMedia: legendas locais para %s: %d", qPrintable(base), int(found.size()));
     if (found.isEmpty())
         return;
     const bool userTurnedOff = m_engine->getMpv(QStringLiteral("sid")).toString() == QLatin1String("no")
@@ -895,7 +895,7 @@ QString PlaybackController::takeScreenshot()
     if (!QDir().mkpath(folder))
         return tr("Não foi possível criar a pasta %1.").arg(folder);
     const int row = m_queue->indexOfUid(m_currentUid);
-    QString base = row >= 0 ? QFileInfo(m_queue->at(row)->path).completeBaseName() : QStringLiteral("Audire");
+    QString base = row >= 0 ? QFileInfo(m_queue->at(row)->path).completeBaseName() : QStringLiteral("PMedia");
     // Nome de arquivo seguro: sem barras nem caracteres de controle
     for (QChar &c : base)
         if (c == QLatin1Char('/') || c.category() == QChar::Other_Control)

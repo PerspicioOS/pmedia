@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright (c) 2026 Perspicio OS -->
 <component type="desktop-application">
-  <id>org.perspicioos.audire</id>
-  <launchable type="desktop-id">audire.desktop</launchable>
+  <id>org.perspicioos.pmedia</id>
+  <launchable type="desktop-id">pmedia.desktop</launchable>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <name>Audire</name>
+  <name>PMedia</name>
   <summary>Native, lightweight and minimalist universal media player for Perspicio OS</summary>
   <summary xml:lang="pt-BR">Reprodutor de mídia nativo, leve e minimalista do Perspicio OS</summary>
   <developer id="org.perspicioos">
     <name>Perspicio OS</name>
   </developer>
   <description>
-    <p>Audire — Listen. Watch. Experience. One application for music, recordings, podcasts, audiobooks, videos and movies stored on your computer.</p>
-    <p xml:lang="pt-BR">Audire — Listen. Watch. Experience. Um só aplicativo para músicas, gravações, podcasts, audiolivros, vídeos e filmes guardados no computador.</p>
+    <p>PMedia — Listen. Watch. Experience. One application for music, recordings, podcasts, audiobooks, videos and movies stored on your computer.</p>
+    <p xml:lang="pt-BR">PMedia — Listen. Watch. Experience. Um só aplicativo para músicas, gravações, podcasts, audiolivros, vídeos e filmes guardados no computador.</p>
     <ul>
       <li>Local music library with artists, albums, genres, folders, favorites and playlists (M3U, M3U8, PLS)</li>
       <li>Interface that adapts by itself to audio and video, even inside the same queue</li>
@@ -28,13 +28,23 @@
     <category>AudioVideo</category>
     <category>Player</category>
   </categories>
-  <url type="homepage">https://github.com/PerspicioOS/audire</url>
-  <url type="bugtracker">https://github.com/PerspicioOS/audire/issues</url>
+  <url type="homepage">https://github.com/PerspicioOS/pmedia</url>
+  <url type="bugtracker">https://github.com/PerspicioOS/pmedia/issues</url>
   <content_rating type="oars-1.1"/>
   <provides>
-    <binary>audire</binary>
+    <binary>pmedia</binary>
+    <id>org.perspicioos.audire</id>
   </provides>
+  <replaces>
+    <id>org.perspicioos.audire</id>
+  </replaces>
   <releases>
+    <release version="0.1.1" date="2026-12-21">
+      <description>
+        <p>Audire is now called PMedia. Settings and data are carried over automatically.</p>
+        <p xml:lang="pt-BR">O Audire agora se chama PMedia. Configurações e dados são aproveitados automaticamente.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-20">
       <description>
         <p>First version.</p>

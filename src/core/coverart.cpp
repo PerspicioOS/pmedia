@@ -124,7 +124,7 @@ Cache::Cache(const QString &dir)
     : m_dir(dir)
 {
     if (m_dir.isEmpty())
-        m_dir = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/audire/covers");
+        m_dir = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/pmedia/covers");
     QDir().mkpath(m_dir);
 }
 

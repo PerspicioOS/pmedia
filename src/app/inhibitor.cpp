@@ -18,7 +18,7 @@ QDBusMessage call(const QString &service, const QString &path, const QString &if
     return QDBusConnection::sessionBus().call(msg, QDBus::Block, 2000);
 }
 
-const QString kReason = QStringLiteral("Reproduzindo mídia no Audire");
+const QString kReason = QStringLiteral("Reproduzindo mídia no PMedia");
 
 }   // namespace
 
@@ -57,7 +57,7 @@ void Inhibitor::setScreen(bool on)
     if (on) {
         const QDBusMessage r = call(QStringLiteral("org.freedesktop.ScreenSaver"), QStringLiteral("/org/freedesktop/ScreenSaver"),
                                     QStringLiteral("org.freedesktop.ScreenSaver"), QStringLiteral("Inhibit"),
-                                    {QStringLiteral("Audire"), kReason});
+                                    {QStringLiteral("PMedia"), kReason});
         if (r.type() == QDBusMessage::ReplyMessage && !r.arguments().isEmpty())
             m_screenCookie = r.arguments().constFirst().toUInt();
     } else {
@@ -75,7 +75,7 @@ void Inhibitor::setSleep(bool on)
         const QDBusMessage r = call(QStringLiteral("org.freedesktop.PowerManagement"),
                                     QStringLiteral("/org/freedesktop/PowerManagement/Inhibit"),
                                     QStringLiteral("org.freedesktop.PowerManagement.Inhibit"), QStringLiteral("Inhibit"),
-                                    {QStringLiteral("Audire"), kReason});
+                                    {QStringLiteral("PMedia"), kReason});
         if (r.type() == QDBusMessage::ReplyMessage && !r.arguments().isEmpty())
             m_sleepCookie = r.arguments().constFirst().toUInt();
     } else {

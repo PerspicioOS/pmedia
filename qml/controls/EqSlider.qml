@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Perspicio OS
 // Versão vertical do GlassSlider da Perspicio UI (mesmo trilho de 4 px, mesma alça de 16 px,
-// mesmas cores). Componente novo do Audire, candidato à biblioteca (precisa de aprovação visual).
+// mesmas cores). Componente novo do PMedia, candidato à biblioteca (precisa de aprovação visual).
 import QtQuick
 import QtQuick.Controls.Basic
 import Perspicio.UI

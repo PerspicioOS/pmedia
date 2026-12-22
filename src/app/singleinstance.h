@@ -8,8 +8,8 @@
 class QLocalServer;
 class QLocalSocket;
 
-// Uma só janela do Audire por usuário: "audire musica.flac" com o Audire já aberto entrega o
-// arquivo para a janela existente (mesmo padrão do Textus).
+// Uma só janela do PMedia por usuário: "pmedia musica.flac" com o PMedia já aberto entrega o
+// arquivo para a janela existente (mesmo padrão do PText).
 //
 // A conversa é por um soquete local em $XDG_RUNTIME_DIR (só o próprio usuário tem acesso).
 // Só caminhos ABSOLUTOS de arquivos passam por ele, como texto (JSON); nada é executado e nenhum
@@ -24,7 +24,7 @@ public:
 
     static QString socketPath();
 
-    // Cliente: entrega os arquivos a um Audire aberto. Devolve false se não houver nenhum.
+    // Cliente: entrega os arquivos a um PMedia aberto. Devolve false se não houver nenhum.
     // enqueue = só acrescentar à fila (sem interromper o que está tocando).
     static bool sendToRunning(const QStringList &files, bool enqueue);
 

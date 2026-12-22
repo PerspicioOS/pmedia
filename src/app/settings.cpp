@@ -29,14 +29,14 @@ QString defaultScreenshotFolder()
     QString pics = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
     if (pics.isEmpty())
         pics = QDir::homePath();
-    return pics + QStringLiteral("/Audire");
+    return pics + QStringLiteral("/PMedia");
 }
 
 }   // namespace
 
 Settings::Settings(QObject *parent)
     : QObject(parent)
-    , m_s(QStringLiteral("Perspicio"), QStringLiteral("Audire"))
+    , m_s(QStringLiteral("Perspicio"), QStringLiteral("PMedia"))
 {
     if (!g_instance)
         g_instance = this;

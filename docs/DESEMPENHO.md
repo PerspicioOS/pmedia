@@ -1,4 +1,7 @@
-# Audire 0.1.0 — Relatório de desempenho
+# PMedia 0.1.1 — Relatório de desempenho
+
+> Relatório feito na versão 0.1.0, quando o aplicativo se chamava Audire. A 0.1.1 muda só a identidade
+> (nome PMedia); as capturas de tela e os números são daquela versão.
 
 **Todos os números abaixo foram medidos de verdade**, mas num ambiente bem diferente do notebook
 de referência. Leia a seção "Limites" antes de comparar com as metas da especificação.
@@ -17,7 +20,7 @@ de referência. Leia a seção "Limites" antes de comparar com as metas da espec
 Método: cada medida foi repetida (3 vezes no motor, 3 a 8 vezes na interface) e o valor indicado é
 a **mediana**. Os dados brutos estão em `docs/dados/`.
 
-## 1. Interface completa (executável `audire`)
+## 1. Interface completa (executável `pmedia`)
 
 | Medida | Mediana | Meta (item 32) |
 |---|---|---|
@@ -34,7 +37,7 @@ a **mediana**. Os dados brutos estão em `docs/dados/`.
 
 **Para comparar**: uma janela Qt Quick vazia (só um texto), compilada com o mesmo Qt e a mesma
 configuração gráfica, ocupa **165 MB** neste ambiente. Ou seja, a maior parte da memória medida é
-do desenho por software (llvmpipe) e do próprio Qt Quick; o Audire acrescenta cerca de 72 MB
+do desenho por software (llvmpipe) e do próprio Qt Quick; o PMedia acrescenta cerca de 72 MB
 (interface, Perspicio UI, motor, banco, capas). Com uma GPU Intel e o driver `iris` a base do Qt
 Quick costuma ser bem menor, mas **isso não foi medido** — a meta de 150 MB precisa ser conferida
 no notebook.
@@ -53,12 +56,12 @@ continuaram passando.
 
 ## 2. Motor sozinho, comparado com o mpv
 
-`audirebench play` usa as mesmas classes do Audire (`MpvPlayer` com as opções seguras), sem
+`pmediabench play` usa as mesmas classes do PMedia (`MpvPlayer` com as opções seguras), sem
 interface, com `vo=null`/`ao=null`. O `mpv` de linha de comando (mesma libmpv) tocou os mesmos
 arquivos com as mesmas saídas nulas, medido por `/usr/bin/time`. 3 execuções de cada; arquivos
 gerados pelo `ffmpeg` (MP3 320 kbit/s e FLAC de 10 min; H.264 30 fps; HEVC).
 
-| Arquivo | Início (ms) | CPU Audire | CPU mpv | Memória Audire* | Memória mpv | Salto (ms) | Quadros perdidos |
+| Arquivo | Início (ms) | CPU PMedia | CPU mpv | Memória PMedia* | Memória mpv | Salto (ms) | Quadros perdidos |
 |---|---|---|---|---|---|---|---|
 | MP3 320k | 6,1 | 1,0 % | 1,1 % | 58,6 MB | 49,3 MB | 3,9 | — |
 | FLAC 16/44 | 4,5 | 0,9 % | 0,9 % | 58,1 MB | 48,7 MB | 1,0 | — |
@@ -72,7 +75,7 @@ o motor em si somou 9,8 MB no MP3 e 57,6 MB no 1080p.
 \*\* Com `vo=null` não há quadros atrasados na tela; a CPU próxima de 100 % de 2 núcleos indica
 que o **HEVC 4K por software está no limite** desta máquina. Não declaramos 4K fluido.
 
-Conclusão: o Audire gasta o mesmo que o mpv (diferença dentro do ruído); as opções de segurança
+Conclusão: o PMedia gasta o mesmo que o mpv (diferença dentro do ruído); as opções de segurança
 não custam desempenho.
 
 ## 3. Biblioteca
@@ -114,22 +117,22 @@ A indexação roda numa thread de prioridade baixa; a interface lê o banco dura
 ## Como repetir no notebook
 
 ```sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DAUDIRE_BUILD_BENCH=ON
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPMEDIA_BUILD_BENCH=ON
 cmake --build build
 # motor: arquivo, segundos
-./build/audirebench play ~/Música/faixa.flac 20
-./build/audirebench play ~/Vídeos/filme-4k.mkv 20                     # software
-./build/audirebench play ~/Vídeos/filme-4k.mkv 20 --hwdec=auto-copy   # VA-API; a saída mostra o método em uso
+./build/pmediabench play ~/Música/faixa.flac 20
+./build/pmediabench play ~/Vídeos/filme-4k.mkv 20                     # software
+./build/pmediabench play ~/Vídeos/filme-4k.mkv 20 --hwdec=auto-copy   # VA-API; a saída mostra o método em uso
 # opções: --hwdec=, --vo=, --ao= (padrão: no, null, null)
 # biblioteca: banco temporário + pasta
-./build/audirebench index /tmp/teste.db ~/Música
-./build/audirebench search /tmp/teste.db "beatles"
+./build/pmediabench index /tmp/teste.db ~/Música
+./build/pmediabench search /tmp/teste.db "beatles"
 # formatos: verifica e toca cada arquivo
-./build/audirebench formats ~/amostras/*
+./build/pmediabench formats ~/amostras/*
 # interface: tempo até o primeiro quadro (o app fecha sozinho)
-s=$(date +%s%3N); p=$(AUDIRE_BENCH_PROBE=frame ./build/audire | awk '/PROBE/{print $2}'); echo $((p-s)) ms
+s=$(date +%s%3N); p=$(PMEDIA_BENCH_PROBE=frame ./build/pmedia | awk '/PROBE/{print $2}'); echo $((p-s)) ms
 ```
 
-Para memória e CPU da interface: abra o Audire, toque uma música e use
-`ps -o rss,%cpu -p $(pidof audire)`. Para comparar com o VLC e o Elisa, faça o mesmo com eles
+Para memória e CPU da interface: abra o PMedia, toque uma música e use
+`ps -o rss,%cpu -p $(pidof pmedia)`. Para comparar com o VLC e o Elisa, faça o mesmo com eles
 tocando o mesmo arquivo.

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Perspicio OS
-// Componente novo do Audire (não existe no Fine, Iris, Vox nem Textus). Candidato à Perspicio UI:
+// Componente novo do PMedia (não existe no Fine, PImage, Vox nem PText). Candidato à Perspicio UI:
 // precisa de aprovação visual antes de entrar na biblioteca (veja docs/PERSPICIO-UI.md).
 import QtQuick
 import QtQuick.Shapes

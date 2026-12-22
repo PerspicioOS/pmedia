@@ -49,14 +49,14 @@ void MpvPlayer::init(const Options &options)
 
     m_mpv = mpv_create();
     if (!m_mpv) {
-        qWarning("Audire: não foi possível criar o motor de reprodução (libmpv)");
+        qWarning("PMedia: não foi possível criar o motor de reprodução (libmpv)");
         return;
     }
 
     auto opt = [this](const char *name, const QString &value) {
         const int r = mpv_set_option_string(m_mpv, name, value.toUtf8().constData());
-        if (r < 0 && qEnvironmentVariableIsSet("AUDIRE_DEBUG"))
-            qDebug("Audire: opção %s não aceita pelo motor (%s)", name, mpv_error_string(r));
+        if (r < 0 && qEnvironmentVariableIsSet("PMEDIA_DEBUG"))
+            qDebug("PMedia: opção %s não aceita pelo motor (%s)", name, mpv_error_string(r));
     };
 
     // ---- Isolamento: nada de configuração externa, scripts ou rede ----
@@ -81,7 +81,7 @@ void MpvPlayer::init(const Options &options)
     opt("access-references", QStringLiteral("no"));
     opt("demuxer-lavf-o", QStringLiteral("protocol_whitelist=[file,crypto,data]"));
     opt("stream-lavf-o", QStringLiteral("protocol_whitelist=[file,crypto,data]"));
-    opt("cover-art-auto", QStringLiteral("no"));       // as capas são do Audire, não do motor
+    opt("cover-art-auto", QStringLiteral("no"));       // as capas são do PMedia, não do motor
     opt("audio-file-auto", QStringLiteral("no"));
     opt("sub-auto", QStringLiteral("fuzzy"));          // legenda local com nome parecido
     opt("autoload-files", QStringLiteral("no"));
@@ -89,12 +89,12 @@ void MpvPlayer::init(const Options &options)
     // ---- Saídas ----
     opt("vo", options.vo);
     opt("ao", options.ao.isEmpty() ? QStringLiteral("pipewire,pulse,alsa,") : options.ao);
-    opt("audio-client-name", QStringLiteral("Audire"));
+    opt("audio-client-name", QStringLiteral("PMedia"));
     // Sem nenhuma saída de som (dispositivo ausente ou servidor de áudio parado) o vídeo ainda
     // toca; o controlador avisa o usuário
     opt("audio-fallback-to-null", QStringLiteral("yes"));
     opt("hwdec", options.hwdec);
-    opt("osd-level", QStringLiteral("0"));             // o Audire mostra os próprios controles
+    opt("osd-level", QStringLiteral("0"));             // o PMedia mostra os próprios controles
     opt("osd-bar", QStringLiteral("no"));
     opt("idle", QStringLiteral("yes"));
     opt("keep-open", QStringLiteral("no"));
@@ -110,7 +110,7 @@ void MpvPlayer::init(const Options &options)
     mpv_request_log_messages(m_mpv, "warn");
 
     if (mpv_initialize(m_mpv) < 0) {
-        qWarning("Audire: falha ao iniciar a libmpv");
+        qWarning("PMedia: falha ao iniciar a libmpv");
         mpv_terminate_destroy(m_mpv);
         m_mpv = nullptr;
         return;
@@ -234,7 +234,7 @@ void MpvPlayer::handleEvent(const mpv_event *ev)
         const auto *m = static_cast<const mpv_event_log_message *>(ev->data);
         const QString text = QString::fromUtf8(m->text).trimmed();
         emit logMessage(QString::fromUtf8(m->level), QString::fromUtf8(m->prefix), text);
-        if (qEnvironmentVariableIsSet("AUDIRE_DEBUG"))
+        if (qEnvironmentVariableIsSet("PMEDIA_DEBUG"))
             qDebug("mpv [%s] %s: %s", m->level, m->prefix, qPrintable(text));
         break;
     }
@@ -365,7 +365,7 @@ void MpvPlayer::updateTracks(const QVariantList &list)
 
 static QString optionString(const QVariantMap &options)
 {
-    // As opções por arquivo são montadas só pelo Audire, com nomes e valores fixos ou numéricos.
+    // As opções por arquivo são montadas só pelo PMedia, com nomes e valores fixos ou numéricos.
     // Mesmo assim, vírgulas e "=" não são aceitos nos valores.
     QStringList parts;
     for (auto it = options.constBegin(); it != options.constEnd(); ++it) {
@@ -548,8 +548,8 @@ QVariant MpvPlayer::commandNode(const QVariantMap &namedArgs)
     mpv_node result;
     const int r = mpv_command_node(m_mpv, b.node(), &result);
     if (r < 0) {
-        if (qEnvironmentVariableIsSet("AUDIRE_DEBUG"))
-            qDebug("Audire: comando recusado pelo motor: %s", mpv_error_string(r));
+        if (qEnvironmentVariableIsSet("PMEDIA_DEBUG"))
+            qDebug("PMedia: comando recusado pelo motor: %s", mpv_error_string(r));
         return {};
     }
     QVariant v = MpvNode::toVariant(&result);

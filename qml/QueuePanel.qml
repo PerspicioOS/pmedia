@@ -4,7 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Fila de reprodução (única para áudio e vídeo), num painel que entra pela direita e some
@@ -73,7 +73,7 @@ GlassPanel {
                 }
                 Text {
                     text: panel.queue.count === 0 ? qsTr("Vazia")
-                        : qsTr("%n item(ns)", "", panel.queue.count) + "  ·  " + AudireApp.formatDuration(panel.queue.totalDurationMs)
+                        : qsTr("%n item(ns)", "", panel.queue.count) + "  ·  " + PMediaApp.formatDuration(panel.queue.totalDurationMs)
                     color: Theme.subtext
                     font.pixelSize: Theme.fontCaption
                 }
@@ -186,7 +186,7 @@ GlassPanel {
             text: itemMenu.selectedCount > 1 ? qsTr("Remover %1 itens da fila").arg(itemMenu.selectedCount) : qsTr("Remover da fila")
             onTriggered: panel.removeSelected()
         }
-        GlassMenuItem { text: qsTr("Mostrar na pasta"); onTriggered: AudireApp.showInFolder(itemMenu.path) }
+        GlassMenuItem { text: qsTr("Mostrar na pasta"); onTriggered: PMediaApp.showInFolder(itemMenu.path) }
         GlassMenuItem { text: qsTr("Informações…"); onTriggered: panel.infoRequested(itemMenu.path) }
     }
 

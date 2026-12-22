@@ -2,7 +2,7 @@ build/
 build-*/
 obj-*/
 debian/.debhelper/
-debian/audire/
+debian/pmedia/
 debian/files
 debian/*.substvars
 debian/*.log

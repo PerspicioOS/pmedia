@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Perspicio OS
-// Cópia idêntica do componente do Vox 0.1.1 e do Textus 0.1.0 (qml/controls). Candidato à Perspicio UI: quando
+// Cópia idêntica do componente do Vox 0.1.1 e do PText 0.1.0 (qml/controls). Candidato à Perspicio UI: quando
 // entrar na biblioteca, este arquivo deve ser apagado (veja docs/PERSPICIO-UI.md).
 import QtQuick
 import QtQuick.Layouts

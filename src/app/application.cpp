@@ -18,61 +18,61 @@
 #include <QStandardPaths>
 
 namespace {
-AudireApp *g_app = nullptr;
+PMediaApp *g_app = nullptr;
 }
 
-AudireApp::AudireApp(QObject *parent)
+PMediaApp::PMediaApp(QObject *parent)
     : QObject(parent)
 {
     if (!g_app)
         g_app = this;
 }
 
-AudireApp *AudireApp::instance() { return g_app; }
+PMediaApp *PMediaApp::instance() { return g_app; }
 
-AudireApp *AudireApp::create(QQmlEngine *, QJSEngine *)
+PMediaApp *PMediaApp::create(QQmlEngine *, QJSEngine *)
 {
     QJSEngine::setObjectOwnership(g_app, QJSEngine::CppOwnership);
     return g_app;
 }
 
-QString AudireApp::version() const { return QStringLiteral(AUDIRE_VERSION); }
-QString AudireApp::qtVersion() const { return QString::fromLatin1(qVersion()); }
+QString PMediaApp::version() const { return QStringLiteral(PMEDIA_VERSION); }
+QString PMediaApp::qtVersion() const { return QString::fromLatin1(qVersion()); }
 
-QString AudireApp::mpvVersion() const
+QString PMediaApp::mpvVersion() const
 {
     PlaybackController *c = PlaybackController::instance();
     return c ? c->engine()->version() : QString();
 }
 
-QString AudireApp::ffmpegVersion() const
+QString PMediaApp::ffmpegVersion() const
 {
     return QStringLiteral("libavformat ") + MetadataReader::libraryVersion();
 }
 
-QString AudireApp::settingsFile() const
+QString PMediaApp::settingsFile() const
 {
     return Settings::instance() ? Settings::instance()->fileName() : QString();
 }
 
-QString AudireApp::audioNameFilter() const { return MediaFormats::audioNameFilter(); }
-QString AudireApp::videoNameFilter() const { return MediaFormats::videoNameFilter(); }
+QString PMediaApp::audioNameFilter() const { return MediaFormats::audioNameFilter(); }
+QString PMediaApp::videoNameFilter() const { return MediaFormats::videoNameFilter(); }
 
-QUrl AudireApp::musicFolder() const
+QUrl PMediaApp::musicFolder() const
 {
     const QString p = QStandardPaths::writableLocation(QStandardPaths::MusicLocation);
     return QUrl::fromLocalFile(QFileInfo(p).isDir() ? p : QDir::homePath());
 }
 
-QUrl AudireApp::videosFolder() const
+QUrl PMediaApp::videosFolder() const
 {
     const QString p = QStandardPaths::writableLocation(QStandardPaths::MoviesLocation);
     return QUrl::fromLocalFile(QFileInfo(p).isDir() ? p : QDir::homePath());
 }
 
-QUrl AudireApp::homeFolder() const { return QUrl::fromLocalFile(QDir::homePath()); }
+QUrl PMediaApp::homeFolder() const { return QUrl::fromLocalFile(QDir::homePath()); }
 
-QString AudireApp::formatTime(double seconds) const
+QString PMediaApp::formatTime(double seconds) const
 {
     if (!(seconds >= 0) || seconds > 1e7)
         seconds = 0;
@@ -83,7 +83,7 @@ QString AudireApp::formatTime(double seconds) const
     return QStringLiteral("%1:%2").arg(m).arg(sec, 2, 10, QLatin1Char('0'));
 }
 
-QString AudireApp::formatDuration(qint64 ms) const
+QString PMediaApp::formatDuration(qint64 ms) const
 {
     const qint64 totalMin = (ms + 30000) / 60000;
     if (totalMin < 60)
@@ -91,12 +91,12 @@ QString AudireApp::formatDuration(qint64 ms) const
     return tr("%1 h %2 min").arg(totalMin / 60).arg(totalMin % 60);
 }
 
-QString AudireApp::formatSize(qint64 bytes) const
+QString PMediaApp::formatSize(qint64 bytes) const
 {
     return QLocale().formattedDataSize(bytes, 1, QLocale::DataSizeTraditionalFormat);
 }
 
-QString AudireApp::displayPath(const QString &path) const
+QString PMediaApp::displayPath(const QString &path) const
 {
     const QString home = QDir::homePath();
     if (path == home)
@@ -106,10 +106,10 @@ QString AudireApp::displayPath(const QString &path) const
     return path;
 }
 
-QString AudireApp::urlToPath(const QUrl &url) const { return url.isLocalFile() ? url.toLocalFile() : url.toString(); }
-QUrl AudireApp::pathToUrl(const QString &path) const { return QUrl::fromLocalFile(path); }
+QString PMediaApp::urlToPath(const QUrl &url) const { return url.isLocalFile() ? url.toLocalFile() : url.toString(); }
+QUrl PMediaApp::pathToUrl(const QString &path) const { return QUrl::fromLocalFile(path); }
 
-QUrl AudireApp::folderUrl(const QString &filePath) const
+QUrl PMediaApp::folderUrl(const QString &filePath) const
 {
     if (filePath.isEmpty())
         return musicFolder();
@@ -117,28 +117,28 @@ QUrl AudireApp::folderUrl(const QString &filePath) const
     return QUrl::fromLocalFile(fi.isDir() ? fi.absoluteFilePath() : fi.absolutePath());
 }
 
-bool AudireApp::fileExists(const QString &path) const { return QFileInfo::exists(path); }
+bool PMediaApp::fileExists(const QString &path) const { return QFileInfo::exists(path); }
 
-QString AudireApp::coverUrl(const QString &mediaPath) const
+QString PMediaApp::coverUrl(const QString &mediaPath) const
 {
     if (mediaPath.isEmpty())
         return {};
     return QStringLiteral("image://cover/") + QString::fromLatin1(QUrl::toPercentEncoding(mediaPath));
 }
 
-int AudireApp::clearCoverCache()
+int PMediaApp::clearCoverCache()
 {
     CoverArt::Cache cache;
     return cache.clear();
 }
 
-QString AudireApp::coverCacheSize() const
+QString PMediaApp::coverCacheSize() const
 {
     CoverArt::Cache cache;
     return formatSize(cache.sizeOnDisk());
 }
 
-void AudireApp::showInFolder(const QString &path)
+void PMediaApp::showInFolder(const QString &path)
 {
     // Pede ao gerenciador de arquivos (Fine, Dolphin…) para mostrar o arquivo selecionado, pela
     // interface padrão org.freedesktop.FileManager1; sem ela, abre a pasta
@@ -152,7 +152,7 @@ void AudireApp::showInFolder(const QString &path)
         QDesktopServices::openUrl(folderUrl(path));
 }
 
-QPointer<QQuickWindow> AudireApp::openWindow(const char *component, QPointer<QQuickWindow> &slot)
+QPointer<QQuickWindow> PMediaApp::openWindow(const char *component, QPointer<QQuickWindow> &slot)
 {
     if (slot) {
         slot->show();
@@ -162,12 +162,12 @@ QPointer<QQuickWindow> AudireApp::openWindow(const char *component, QPointer<QQu
     }
     if (!m_engine)
         return {};
-    QQmlComponent comp(m_engine, QStringLiteral("Audire"), QString::fromLatin1(component));
-    if (qEnvironmentVariableIsSet("AUDIRE_DEBUG"))
-        qDebug("Audire: abrindo %s (status %d)", component, int(comp.status()));
+    QQmlComponent comp(m_engine, QStringLiteral("PMedia"), QString::fromLatin1(component));
+    if (qEnvironmentVariableIsSet("PMEDIA_DEBUG"))
+        qDebug("PMedia: abrindo %s (status %d)", component, int(comp.status()));
     QObject *obj = comp.create();
     if (!obj) {
-        qWarning("Audire: %s", qPrintable(comp.errorString()));
+        qWarning("PMedia: %s", qPrintable(comp.errorString()));
         return {};
     }
     auto *w = qobject_cast<QQuickWindow *>(obj);
@@ -187,19 +187,19 @@ QPointer<QQuickWindow> AudireApp::openWindow(const char *component, QPointer<QQu
     return slot;
 }
 
-void AudireApp::openSettings(const QString &page)
+void PMediaApp::openSettings(const QString &page)
 {
     QPointer<QQuickWindow> w = openWindow("SettingsWindow", m_settingsWindow);
     if (w && !page.isEmpty())
         w->setProperty("page", page);
 }
 
-void AudireApp::openEqualizer()
+void PMediaApp::openEqualizer()
 {
     openWindow("EqualizerWindow", m_equalizerWindow);
 }
 
-void AudireApp::raiseMainWindow()
+void PMediaApp::raiseMainWindow()
 {
     if (!m_window)
         return;

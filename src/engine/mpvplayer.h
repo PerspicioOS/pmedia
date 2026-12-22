@@ -11,9 +11,9 @@
 struct mpv_handle;
 struct mpv_event;
 
-// Motor de reprodução do Audire: uma única instância da libmpv para áudio E vídeo.
+// Motor de reprodução do PMedia: uma única instância da libmpv para áudio E vídeo.
 //
-// Esta classe é a única parte do Audire que conversa com a libmpv. O resto do aplicativo usa
+// Esta classe é a única parte do PMedia que conversa com a libmpv. O resto do aplicativo usa
 // as propriedades e funções abaixo, o que mantém o motor substituível (veja docs/MOTOR.md).
 //
 // Segurança (os arquivos de mídia são conteúdo não confiável):
@@ -102,7 +102,7 @@ public:
     QVariantMap audioInfo() const { return m_audioInfo; }
     QString version() const;
 
-    // Carrega e toca. extraOptions: opções só deste arquivo, montadas pelo próprio Audire
+    // Carrega e toca. extraOptions: opções só deste arquivo, montadas pelo próprio PMedia
     // (nunca vindas do arquivo), ex. {"start": 125.0, "pause": true, "aid": 2}.
     // Devolve o identificador da entrada na lista interna do motor (-1 em erro).
     qint64 load(const QString &path, const QVariantMap &extraOptions = {});

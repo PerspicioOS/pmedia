@@ -9,7 +9,7 @@
 #include "playqueue.h"
 
 // Histórico local: posições de retomada, arquivos recentes e a fila da última sessão.
-// Tudo em ~/.local/state/audire/state.db. Limpar qualquer parte nunca apaga arquivos pessoais.
+// Tudo em ~/.local/state/pmedia/state.db. Limpar qualquer parte nunca apaga arquivos pessoais.
 class StateStore
 {
 public:

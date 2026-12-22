@@ -3,7 +3,7 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // "Tocando agora": a capa do álbum é o elemento principal. Em janelas largas, capa à esquerda e

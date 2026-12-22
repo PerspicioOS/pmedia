@@ -1,21 +1,21 @@
-.TH AUDIRE 1 "dezembro de 2026" "Audire 0.1.0" "Perspicio OS"
+.TH PMEDIA 1 "dezembro de 2026" "PMedia 0.1.1" "Perspicio OS"
 .SH NOME
-audire \- reprodutor universal de mídia do Perspicio OS
+pmedia \- reprodutor universal de mídia do Perspicio OS
 .SH SINOPSE
-.B audire
+.B pmedia
 [\fIopções\fR] [\fIarquivos\fR|\fIpastas\fR|\fIlistas\fR...]
 .SH DESCRIÇÃO
-Audire toca músicas, gravações, podcasts, audiolivros, vídeos e filmes
+PMedia toca músicas, gravações, podcasts, audiolivros, vídeos e filmes
 guardados no computador, num só aplicativo. Listen. Watch. Experience.
 .PP
-Com o Audire já aberto, os arquivos são entregues à janela existente.
+Com o PMedia já aberto, os arquivos são entregues à janela existente.
 Pastas são abertas com todos os arquivos de áudio e vídeo de dentro delas
-(em ordem natural); listas M3U, M3U8 e PLS são lidas pelo Audire e só
+(em ordem natural); listas M3U, M3U8 e PLS são lidas pelo PMedia e só
 arquivos locais entram na fila.
 .SH OPÇÕES
 .TP
 .BR \-q ", " \-\-enqueue
-Só acrescenta à fila do Audire aberto, sem interromper o que está tocando.
+Só acrescenta à fila do PMedia aberto, sem interromper o que está tocando.
 .TP
 .BR \-n ", " \-\-new\-instance
 Abre uma janela separada.
@@ -30,25 +30,25 @@ Mostra a ajuda.
 Mostra a versão.
 .SH ARQUIVOS
 .TP
-.I ~/.config/Perspicio/Audire.conf
+.I ~/.config/Perspicio/PMedia.conf
 Configurações.
 .TP
-.I ~/.local/share/audire/library.db
+.I ~/.local/share/pmedia/library.db
 Índice da biblioteca, favoritos e listas.
 .TP
-.I ~/.local/state/audire/state.db
+.I ~/.local/state/pmedia/state.db
 Posições de retomada, recentes e a última fila.
 .TP
-.I ~/.cache/audire/covers/
+.I ~/.cache/pmedia/covers/
 Miniaturas das capas.
 .PP
 Apagar esses arquivos nunca apaga músicas nem vídeos.
 .SH EXEMPLOS
 .nf
-audire musica.flac
-audire filme.mkv
-audire musica1.mp3 musica2.flac
-audire ~/Músicas/Álbum
+pmedia musica.flac
+pmedia filme.mkv
+pmedia musica1.mp3 musica2.flac
+pmedia ~/Músicas/Álbum
 .fi
 .SH LICENÇA
-MIT. Veja /usr/share/doc/audire/copyright.
+MIT. Veja /usr/share/doc/pmedia/copyright.

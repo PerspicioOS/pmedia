@@ -5,11 +5,11 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
-// Configurações do Audire, no mesmo padrão do Vox e do Textus. Tudo é salvo na hora
-// (~/.config/Perspicio/Audire.conf).
+// Configurações do PMedia, no mesmo padrão do Vox e do PText. Tudo é salvo na hora
+// (~/.config/Perspicio/PMedia.conf).
 GlassWindow {
     id: settingsWindow
 
@@ -19,7 +19,7 @@ GlassWindow {
     height: 620
     minimumWidth: 660
     minimumHeight: 460
-    title: qsTr("Configurações do Audire")
+    title: qsTr("Configurações do PMedia")
     frameColor: Qt.rgba(Theme.windowBg.r, Theme.windowBg.g, Theme.windowBg.b,
                         Theme.blur && Settings.blur ? Settings.opacity / 100 : Math.max(0.95, Settings.opacity / 100))
 
@@ -252,7 +252,7 @@ GlassWindow {
                         SettingRow {
                             text: qsTr("Equalizador")
                             description: Settings.eqEnabled ? qsTr("Ligado") : qsTr("Desligado")
-                            PillButton { text: qsTr("Abrir equalizador"); onClicked: AudireApp.openEqualizer() }
+                            PillButton { text: qsTr("Abrir equalizador"); onClicked: PMediaApp.openEqualizer() }
                         }
                         Heading { text: qsTr("TRANSIÇÕES") }
                         SettingRow {
@@ -325,7 +325,7 @@ GlassWindow {
                         Heading { text: qsTr("CAPTURA DE QUADRO") }
                         SettingRow {
                             text: qsTr("Salvar capturas em")
-                            description: AudireApp.displayPath(Settings.screenshotFolder)
+                            description: PMediaApp.displayPath(Settings.screenshotFolder)
                             PillButton { text: qsTr("Escolher…"); onClicked: shotFolderDialog.open() }
                         }
                         Info { text: qsTr("Ctrl+S durante o vídeo salva o quadro em PNG, na resolução original, sem legendas nem controles.") }
@@ -450,7 +450,7 @@ GlassWindow {
                         }
                         Info {
                             Layout.topMargin: 10
-                            text: qsTr("O Audire carrega legendas do arquivo de vídeo e da mesma pasta (mesmo nome do vídeo). Nada é baixado da internet.")
+                            text: qsTr("O PMedia carrega legendas do arquivo de vídeo e da mesma pasta (mesmo nome do vídeo). Nada é baixado da internet.")
                         }
                     }
 
@@ -464,7 +464,7 @@ GlassWindow {
                             delegate: SettingRow {
                                 id: folderRow
                                 required property string modelData
-                                text: AudireApp.displayPath(folderRow.modelData)
+                                text: PMediaApp.displayPath(folderRow.modelData)
                                 PillButton { text: qsTr("Remover"); onClicked: Library.removeFolder(folderRow.modelData) }
                             }
                         }
@@ -489,12 +489,12 @@ GlassWindow {
                         Heading { text: qsTr("DADOS") }
                         SettingRow {
                             id: coverCacheRow
-                            property string size: AudireApp.coverCacheSize()
+                            property string size: PMediaApp.coverCacheSize()
                             text: qsTr("Cache de capas")
                             description: qsTr("Miniaturas guardadas para abrir a biblioteca rápido (%1).").arg(coverCacheRow.size)
                             PillButton {
                                 text: qsTr("Limpar")
-                                onClicked: { AudireApp.clearCoverCache(); coverCacheRow.size = AudireApp.coverCacheSize() }
+                                onClicked: { PMediaApp.clearCoverCache(); coverCacheRow.size = PMediaApp.coverCacheSize() }
                             }
                         }
                         Line {}
@@ -591,12 +591,12 @@ GlassWindow {
                         visible: settingsWindow.page === "about"
                         Image {
                             Layout.topMargin: 18
-                            source: "qrc:/audire/icons/audire.svg"
+                            source: "qrc:/pmedia/icons/pmedia.svg"
                             sourceSize: Qt.size(72, 72)
                         }
                         Text {
                             Layout.topMargin: 10
-                            text: "Audire " + AudireApp.version
+                            text: "PMedia " + PMediaApp.version
                             color: Theme.text
                             font.pixelSize: Theme.fontHeader
                             font.weight: Font.DemiBold
@@ -608,25 +608,25 @@ GlassWindow {
                             text: qsTr("Reprodutor de mídia nativo, leve e minimalista do Perspicio OS. Músicas, gravações, audiolivros, vídeos e filmes num só aplicativo. Sem anúncios, sem rastreamento, sem contas, funciona sem internet.")
                         }
                         Heading { text: qsTr("LICENÇA") }
-                        Info { color: Theme.text; text: qsTr("Código do Audire: licença MIT. Use, altere, redistribua e venda à vontade, mantendo o aviso de créditos.") }
-                        Info { text: qsTr("O pacote para o Debian usa bibliotecas do sistema com licenças próprias (veja abaixo e /usr/share/doc/audire/copyright).") }
+                        Info { color: Theme.text; text: qsTr("Código do PMedia: licença MIT. Use, altere, redistribua e venda à vontade, mantendo o aviso de créditos.") }
+                        Info { text: qsTr("O pacote para o Debian usa bibliotecas do sistema com licenças próprias (veja abaixo e /usr/share/doc/pmedia/copyright).") }
                         Heading { text: qsTr("MOTOR E BIBLIOTECAS") }
-                        Info { color: Theme.text; text: qsTr("Motor de reprodução: libmpv %1 (GPL 2+ na compilação do Debian; LGPL 2.1+ quando compilada sem partes GPL)").arg(AudireApp.mpvVersion) }
-                        Info { color: Theme.text; text: qsTr("Formatos e metadados: FFmpeg — %1 (LGPL 2.1+/GPL 2+ conforme a compilação)").arg(AudireApp.ffmpegVersion) }
-                        Info { color: Theme.text; text: qsTr("Interface: Qt %1 (LGPL 3) e Perspicio UI (MIT)").arg(AudireApp.qtVersion) }
+                        Info { color: Theme.text; text: qsTr("Motor de reprodução: libmpv %1 (GPL 2+ na compilação do Debian; LGPL 2.1+ quando compilada sem partes GPL)").arg(PMediaApp.mpvVersion) }
+                        Info { color: Theme.text; text: qsTr("Formatos e metadados: FFmpeg — %1 (LGPL 2.1+/GPL 2+ conforme a compilação)").arg(PMediaApp.ffmpegVersion) }
+                        Info { color: Theme.text; text: qsTr("Interface: Qt %1 (LGPL 3) e Perspicio UI (MIT)").arg(PMediaApp.qtVersion) }
                         Info { color: Theme.text; text: qsTr("Banco de dados: SQLite (domínio público), pelo Qt SQL") }
                         Heading { text: qsTr("CRÉDITOS") }
                         Info { color: Theme.text; text: qsTr("Perspicio OS. Agradecimentos aos projetos mpv, FFmpeg, Qt, SQLite e KDE.") }
                         Heading { text: qsTr("REPOSITÓRIO") }
                         Text {
-                            text: "<a href=\"https://github.com/PerspicioOS/audire\">github.com/PerspicioOS/audire</a>"
+                            text: "<a href=\"https://github.com/PerspicioOS/pmedia\">github.com/PerspicioOS/pmedia</a>"
                             color: Theme.text
                             linkColor: Theme.accent
                             font.pixelSize: Theme.fontBody
                             onLinkActivated: link => Qt.openUrlExternally(link)
                             HoverHandler { cursorShape: Qt.PointingHandCursor }
                         }
-                        Info { Layout.topMargin: 10; text: qsTr("Configurações em %1").arg(AudireApp.displayPath(AudireApp.settingsFile)) }
+                        Info { Layout.topMargin: 10; text: qsTr("Configurações em %1").arg(PMediaApp.displayPath(PMediaApp.settingsFile)) }
                     }
                 }
             }
@@ -636,13 +636,13 @@ GlassWindow {
     FolderDialog {
         id: shotFolderDialog
         title: qsTr("Pasta das capturas de quadro")
-        currentFolder: AudireApp.pathToUrl(Settings.screenshotFolder)
-        onAccepted: Settings.screenshotFolder = AudireApp.urlToPath(selectedFolder)
+        currentFolder: PMediaApp.pathToUrl(Settings.screenshotFolder)
+        onAccepted: Settings.screenshotFolder = PMediaApp.urlToPath(selectedFolder)
     }
     FolderDialog {
         id: libFolderDialog
         title: qsTr("Adicionar pasta à biblioteca")
-        currentFolder: AudireApp.musicFolder
+        currentFolder: PMediaApp.musicFolder
         onAccepted: Library.addFolder(selectedFolder.toString())
     }
 }

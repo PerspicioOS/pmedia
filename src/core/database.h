@@ -9,8 +9,8 @@
 // interface ler enquanto a indexação grava em segundo plano.
 //
 // Arquivos (padrões XDG):
-//   ~/.local/share/audire/library.db   índice da biblioteca, favoritos, listas de reprodução
-//   ~/.local/state/audire/state.db     posições de retomada e arquivos recentes
+//   ~/.local/share/pmedia/library.db   índice da biblioteca, favoritos, listas de reprodução
+//   ~/.local/state/pmedia/state.db     posições de retomada e arquivos recentes
 // Apagar esses arquivos nunca apaga músicas ou vídeos: eles só guardam referências.
 namespace Database {
 

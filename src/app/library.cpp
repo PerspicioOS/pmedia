@@ -64,7 +64,7 @@ void Library::init()
 {
     if (!g_library)
         g_library = this;
-    m_connection = QStringLiteral("audire-library-main-%1").arg(quintptr(this));
+    m_connection = QStringLiteral("pmedia-library-main-%1").arg(quintptr(this));
     Database::open(m_connection, m_dbFile, QStringLiteral("library"));
     loadFolders();
 
@@ -509,7 +509,7 @@ QString Library::importPlaylist(const QString &fileOrUrl)
     if (!r.error.isEmpty())
         return r.error;
     if (r.entries.isEmpty())
-        return r.skipped > 0 ? tr("A lista só tinha endereços da internet, que o Audire não abre.")
+        return r.skipped > 0 ? tr("A lista só tinha endereços da internet, que o PMedia não abre.")
                              : tr("A lista está vazia.");
     const int id = createPlaylist(QFileInfo(file).completeBaseName());
     if (id < 0)
@@ -925,7 +925,7 @@ void CategoryModel::reload()
                 m_rows << r;
             }
         } else {
-            qWarning("Audire: consulta da biblioteca falhou: %s", qPrintable(q.lastError().text()));
+            qWarning("PMedia: consulta da biblioteca falhou: %s", qPrintable(q.lastError().text()));
         }
     }
     endResetModel();

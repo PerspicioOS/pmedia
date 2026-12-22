@@ -1,4 +1,7 @@
-# Audire 0.1.0 — Relatório de testes
+# PMedia 0.1.1 — Relatório de testes
+
+> Relatório feito na versão 0.1.0, quando o aplicativo se chamava Audire. A 0.1.1 muda só a identidade
+> (nome PMedia); as capturas de tela e os números são daquela versão.
 
 ## Ambiente
 
@@ -34,7 +37,7 @@ O teste do controlador também foi rodado três vezes seguidas sem falha intermi
 
 ## Verificações manuais — executadas (tela virtual, X11)
 
-Feitas abrindo o Audire de verdade e tirando capturas de tela (`docs/imagens/`):
+Feitas abrindo o PMedia de verdade e tirando capturas de tela (`docs/imagens/`):
 
 - tela inicial (tema claro e escuro), biblioteca (músicas, álbuns em grade, detalhe do álbum),
   pastas autorizadas e indexação em segundo plano;
@@ -43,7 +46,7 @@ Feitas abrindo o Audire de verdade e tirando capturas de tela (`docs/imagens/`):
   barras pretas na proporção certa;
 - menus (principal, ajustes do vídeo), janela de Configurações (Aparência, Áudio), Equalizador
   (predefinição Rock e aviso de redução da entrada em 4 dB);
-- **instância única**: `audire <pasta>` com o app aberto saiu com código 0 e a pasta foi entregue
+- **instância única**: `pmedia <pasta>` com o app aberto saiu com código 0 e a pasta foi entregue
   à janela existente;
 - **sem intervalos**: transição automática entre três faixas observada;
 - restaurar a fila da sessão anterior ("Fila pronta");
@@ -71,8 +74,11 @@ notebook (Debian 13 + KDE Plasma + Wayland)** antes de considerar a versão pron
 
 ## Como repetir
 
+As pastas `tests/` e `bench/` não estão no repositório publicado da 0.1.0, de onde este código partiu.
+Sem elas, o CMake compila só o aplicativo; os comandos abaixo valem quando elas forem recolocadas.
+
 ```sh
-cmake -S . -B build -G Ninja -DAUDIRE_BUILD_TESTS=ON -DAUDIRE_BUILD_BENCH=ON
+cmake -S . -B build -G Ninja -DPMEDIA_BUILD_TESTS=ON -DPMEDIA_BUILD_BENCH=ON
 cmake --build build
 QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
 ```

@@ -5,10 +5,10 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
-// Janela do Audire. Uma só janela, que se adapta ao que está tocando:
+// Janela do PMedia. Uma só janela, que se adapta ao que está tocando:
 //  - inicial (nada tocando): abrir arquivo ou pasta, biblioteca, listas e recentes;
 //  - áudio: a capa em destaque ("Tocando agora"), com biblioteca e fila a um clique;
 //  - vídeo: a imagem ocupa a janela e os controles somem sozinhos.
@@ -35,7 +35,7 @@ GlassWindow {
     height: 680
     minimumWidth: mini ? 340 : 560
     minimumHeight: mini ? 84 : 420
-    title: Player.active && Player.current.title ? Player.current.title + " — Audire" : "Audire"
+    title: Player.active && Player.current.title ? Player.current.title + " — PMedia" : "PMedia"
     frameColor: videoMode ? Theme.immersiveBg
                           : Qt.rgba(Theme.windowBg.r, Theme.windowBg.g, Theme.windowBg.b, glassAlpha)
 
@@ -62,7 +62,7 @@ GlassWindow {
         function onNotify(message) { toast.show(message) }
     }
     Connections {
-        target: AudireApp
+        target: PMediaApp
         function onNotify(message) { toast.show(message) }
     }
 
@@ -191,7 +191,7 @@ GlassWindow {
                 Text {
                     Layout.fillWidth: true
                     text: win.page === "library" ? library.title
-                        : win.page === "nowplaying" ? qsTr("Tocando agora") : "Audire"
+                        : win.page === "nowplaying" ? qsTr("Tocando agora") : "PMedia"
                     color: Theme.text
                     font.pixelSize: Theme.fontTitle
                     font.weight: Font.DemiBold
@@ -259,11 +259,11 @@ GlassWindow {
                                                qsTr("Só a lista será excluída. As músicas e vídeos continuam no computador."),
                                                qsTr("Excluir lista"))
                     }
-                    onExportPlaylistRequested: id => { exportDialog.playlistId = id; exportDialog.selectedFile = AudireApp.pathToUrl(AudireApp.urlToPath(AudireApp.musicFolder) + "/" + Library.playlistName(id) + ".m3u8"); exportDialog.open() }
+                    onExportPlaylistRequested: id => { exportDialog.playlistId = id; exportDialog.selectedFile = PMediaApp.pathToUrl(PMediaApp.urlToPath(PMediaApp.musicFolder) + "/" + Library.playlistName(id) + ".m3u8"); exportDialog.open() }
                     onInfoRequested: path => infoDialog.showFor(path)
                 }
                 NowPlayingPage {
-                    onEqualizerRequested: AudireApp.openEqualizer()
+                    onEqualizerRequested: PMediaApp.openEqualizer()
                     onMiniRequested: win.setMini(true)
                     onInfoRequested: infoDialog.showFor(Player.current.path)
                     onAddToPlaylistRequested: win.showAddToPlaylist([Player.current.path])
@@ -359,7 +359,7 @@ GlassWindow {
                     required property var modelData
                     text: recentItem.modelData.title !== "" ? recentItem.modelData.title : recentItem.modelData.path.split("/").pop()
                     onTriggered: {
-                        if (AudireApp.fileExists(recentItem.modelData.path)) Player.open([recentItem.modelData.path], true)
+                        if (PMediaApp.fileExists(recentItem.modelData.path)) Player.open([recentItem.modelData.path], true)
                         else { toast.show(qsTr("O arquivo não existe mais.")); Player.removeRecent(recentItem.modelData.path) }
                     }
                 }
@@ -373,13 +373,13 @@ GlassWindow {
         Entry { text: win.queueOpen ? qsTr("Ocultar a fila") : qsTr("Mostrar a fila"); onTriggered: win.toggleQueue() }
         Entry { text: qsTr("Salvar a fila como lista…"); enabled: Player.queue.count > 0; onTriggered: win.saveQueueAsPlaylist() }
         GlassMenuSeparator {}
-        Entry { text: qsTr("Equalizador…"); onTriggered: AudireApp.openEqualizer() }
+        Entry { text: qsTr("Equalizador…"); onTriggered: PMediaApp.openEqualizer() }
         Entry { text: qsTr("Minirreprodutor"); enabled: Player.mode !== "video"; onTriggered: win.setMini(true) }
         Entry { text: win.fullScreen ? qsTr("Sair da tela cheia") : qsTr("Tela cheia"); onTriggered: win.toggleFullScreen() }
         Entry { text: qsTr("Informações técnicas…"); enabled: Player.active; onTriggered: infoDialog.showFor(Player.current.path) }
         GlassMenuSeparator {}
-        Entry { text: qsTr("Configurações…"); onTriggered: AudireApp.openSettings() }
-        Entry { text: qsTr("Sobre o Audire"); onTriggered: aboutDialog.open() }
+        Entry { text: qsTr("Configurações…"); onTriggered: PMediaApp.openSettings() }
+        Entry { text: qsTr("Sobre o PMedia"); onTriggered: aboutDialog.open() }
         GlassMenuSeparator {}
         Entry { text: qsTr("Sair"); onTriggered: win.quit() }
     }
@@ -400,9 +400,9 @@ GlassWindow {
     Cmd { sequence: "Ctrl+F"; onActivated: { win.showLibrary(); searchField.forceActiveFocus(); searchField.selectAll() } }
     Cmd { sequence: "Ctrl+Q"; onActivated: win.quit() }
     Cmd { sequence: "Ctrl+M"; onActivated: win.setMini(!win.mini) }
-    Cmd { sequence: "Ctrl+E"; onActivated: AudireApp.openEqualizer() }
+    Cmd { sequence: "Ctrl+E"; onActivated: PMediaApp.openEqualizer() }
     Cmd { sequence: "Ctrl+I"; enabled: Player.active && !win.modalOpen; onActivated: infoDialog.showFor(Player.current.path) }
-    Cmd { sequence: "Ctrl+,"; onActivated: AudireApp.openSettings() }
+    Cmd { sequence: "Ctrl+,"; onActivated: PMediaApp.openSettings() }
     Cmd { sequence: "F11"; onActivated: win.toggleFullScreen() }
     Key { sequence: "Space"; onActivated: Player.togglePlay() }
     Key { sequence: "Right"; onActivated: Player.seekRelative(win.videoMode ? 10 : 5) }
@@ -431,9 +431,9 @@ GlassWindow {
     // ---------- Janelinhas ----------
     AboutDialog {
         id: aboutDialog
-        appName: "Audire"
-        version: AudireApp.version
-        iconSource: "qrc:/audire/icons/audire.svg"
+        appName: "PMedia"
+        version: PMediaApp.version
+        iconSource: "qrc:/pmedia/icons/pmedia.svg"
         description: qsTr("Listen. Watch. Experience.\nReprodutor de mídia do Perspicio OS")
         details: qsTr("Software livre · Licença MIT\nSem anúncios, sem rastreamento, funciona sem internet.")
     }
@@ -483,11 +483,11 @@ GlassWindow {
         id: openDialog
         title: qsTr("Abrir")
         fileMode: FileDialog.OpenFiles
-        currentFolder: AudireApp.musicFolder
+        currentFolder: PMediaApp.musicFolder
         nameFilters: [
-            qsTr("Áudio e vídeo (%1 %2 *.m3u *.m3u8 *.pls)").arg(AudireApp.audioNameFilter).arg(AudireApp.videoNameFilter),
-            qsTr("Áudio (%1)").arg(AudireApp.audioNameFilter),
-            qsTr("Vídeo (%1)").arg(AudireApp.videoNameFilter),
+            qsTr("Áudio e vídeo (%1 %2 *.m3u *.m3u8 *.pls)").arg(PMediaApp.audioNameFilter).arg(PMediaApp.videoNameFilter),
+            qsTr("Áudio (%1)").arg(PMediaApp.audioNameFilter),
+            qsTr("Vídeo (%1)").arg(PMediaApp.videoNameFilter),
             qsTr("Listas de reprodução (*.m3u *.m3u8 *.pls)"),
             qsTr("Todos os arquivos (*)")
         ]
@@ -496,13 +496,13 @@ GlassWindow {
     FolderDialog {
         id: folderDialog
         title: qsTr("Abrir pasta")
-        currentFolder: AudireApp.musicFolder
+        currentFolder: PMediaApp.musicFolder
         onAccepted: win.openPaths([selectedFolder])
     }
     FolderDialog {
         id: libraryFolderDialog
         title: qsTr("Adicionar pasta à biblioteca")
-        currentFolder: AudireApp.musicFolder
+        currentFolder: PMediaApp.musicFolder
         onAccepted: {
             const msg = Library.addFolder(selectedFolder.toString())
             toast.show(msg !== "" ? msg : qsTr("Pasta adicionada. A biblioteca está sendo atualizada…"))
@@ -513,7 +513,7 @@ GlassWindow {
         id: subtitleDialog
         title: qsTr("Carregar legenda")
         fileMode: FileDialog.OpenFile
-        currentFolder: AudireApp.folderUrl(Player.current.path || "")
+        currentFolder: PMediaApp.folderUrl(Player.current.path || "")
         nameFilters: [qsTr("Legendas (*.srt *.ass *.ssa *.vtt *.sub *.sup)"), qsTr("Todos os arquivos (*)")]
         onAccepted: toast.show(Player.loadSubtitle(selectedFile.toString()))
     }
@@ -521,7 +521,7 @@ GlassWindow {
         id: importDialog
         title: qsTr("Importar lista de reprodução")
         fileMode: FileDialog.OpenFile
-        currentFolder: AudireApp.musicFolder
+        currentFolder: PMediaApp.musicFolder
         nameFilters: [qsTr("Listas de reprodução (*.m3u *.m3u8 *.pls)")]
         onAccepted: toast.show(Library.importPlaylist(selectedFile.toString()))
     }

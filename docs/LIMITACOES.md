@@ -1,4 +1,7 @@
-# Audire 0.1.0 — Limitações conhecidas
+# PMedia 0.1.1 — Limitações conhecidas
+
+> Relatório feito na versão 0.1.0, quando o aplicativo se chamava Audire. A 0.1.1 muda só a identidade
+> (nome PMedia); as capturas de tela e os números são daquela versão.
 
 ## Do ambiente em que foi desenvolvido (importante)
 
@@ -10,7 +13,7 @@
   desconexão de dispositivo de áudio, teclas multimídia físicas, widget de mídia do Plasma,
   abertura pelo Fine, escala fracionária e o comportamento em tela cheia sob o KWin.
 - **O `.deb` não foi gerado** aqui (a máquina não era Debian e tinha Qt 6.4). O empacotamento
-  (`debian/`, `build-deb.sh`) segue o do Textus e deve ser gerado no seu notebook com
+  (`debian/`, `build-deb.sh`) segue o do PText e deve ser gerado no seu notebook com
   `./build-deb.sh`.
 - Versões usadas nos testes: Qt 6.8.4, libmpv do mpv 0.42, FFmpeg 9.1. O Debian 13 tem Qt 6.8.2,
   libmpv 0.40 e FFmpeg 7.1. O código usa apenas APIs presentes nessas versões, mas a compilação no
@@ -27,12 +30,12 @@
 - **Alta resolução**: a libmpv entrega ao PipeWire a taxa e a profundidade do arquivo quando o
   sistema aceita; o PipeWire pode reamostrar para a taxa configurada no sistema
   (`default.clock.rate`, normalmente 48 kHz). Reprodução "bit-perfect" depende da configuração do
-  PipeWire, não do Audire. As Informações técnicas mostram a taxa na saída.
+  PipeWire, não do PMedia. As Informações técnicas mostram a taxa na saída.
 - **Dispositivo de saída**: a lista vem da libmpv (`audio-device-list`). Com "Automático", o som
   segue o dispositivo padrão do sistema (inclusive Bluetooth). Se o dispositivo escolhido for
   desconectado, o PipeWire move o som para o padrão; isso não pôde ser testado aqui.
-- Sem nenhuma saída de som, a libmpv continua com saída nula (o vídeo toca) e o Audire avisa.
-- ReplayGain depende de etiquetas já gravadas nos arquivos; o Audire não as calcula.
+- Sem nenhuma saída de som, a libmpv continua com saída nula (o vídeo toca) e o PMedia avisa.
+- ReplayGain depende de etiquetas já gravadas nos arquivos; o PMedia não as calcula.
 
 ## Vídeo
 
@@ -45,7 +48,7 @@
 - As legendas ficam embaixo da barra de controles enquanto ela está visível (ela some sozinha).
 - Capítulos ordenados (Matroska com segmentos ligados) e arquivos de referência do QuickTime estão
   desligados de propósito (`access-references=no`, segurança).
-- A captura de quadro vai para a pasta escolhida nas Configurações (padrão `~/Imagens/Audire`),
+- A captura de quadro vai para a pasta escolhida nas Configurações (padrão `~/Imagens/PMedia`),
   sem diálogo a cada captura.
 
 ## Biblioteca e metadados
@@ -64,7 +67,7 @@
 ## Janela e sistema
 
 - **Manter o minirreprodutor acima das outras janelas no Wayland**: o protocolo não deixa um
-  aplicativo se colocar acima dos outros sozinho. O Audire pede (`WindowStaysOnTopHint`, que
+  aplicativo se colocar acima dos outros sozinho. O PMedia pede (`WindowStaysOnTopHint`, que
   funciona no X11); no KDE Plasma com Wayland use Alt+F3 › Mais ações › Manter acima das outras (ou
   uma regra de janela do KWin).
 - A inibição de suspensão usa `org.freedesktop.ScreenSaver` e `org.freedesktop.PowerManagement.Inhibit`

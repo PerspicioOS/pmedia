@@ -9,8 +9,8 @@
 #include <QUrl>
 #include <QVariantList>
 
-// Utilidades para a interface e integração com o sistema. Exposto ao QML como "AudireApp".
-class AudireApp : public QObject
+// Utilidades para a interface e integração com o sistema. Exposto ao QML como "PMediaApp".
+class PMediaApp : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
@@ -29,9 +29,9 @@ class AudireApp : public QObject
 
 public:
     // Sem argumento padrão de propósito (veja Settings): o QML usa create() e a mesma instância
-    explicit AudireApp(QObject *parent);
-    static AudireApp *create(QQmlEngine *, QJSEngine *);
-    static AudireApp *instance();
+    explicit PMediaApp(QObject *parent);
+    static PMediaApp *create(QQmlEngine *, QJSEngine *);
+    static PMediaApp *instance();
 
     void setEngine(QQmlEngine *engine) { m_engine = engine; }
     void setMainWindow(QQuickWindow *w) { m_window = w; }

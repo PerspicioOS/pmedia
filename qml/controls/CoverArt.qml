@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Effects
 import Perspicio.UI
 
-// Capa de álbum. Sem capa (ou enquanto carrega), mostra a representação minimalista do Audire:
+// Capa de álbum. Sem capa (ou enquanto carrega), mostra a representação minimalista do PMedia:
 // um quadrado no tom de destaque do sistema com o ícone do tipo de mídia. Nunca busca imagens na
 // internet. Capas grandes ganham cantos arredondados (máscara na GPU); nas listas, onde há
 // centenas de capas pequenas, a imagem é desenhada direto, sem camadas extras.

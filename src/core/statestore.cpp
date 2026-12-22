@@ -11,7 +11,7 @@
 
 StateStore::StateStore(const QString &file)
     : m_file(file.isEmpty() ? Database::defaultStateFile() : file)
-    , m_connection(QStringLiteral("audire-state-%1").arg(quintptr(this)))
+    , m_connection(QStringLiteral("pmedia-state-%1").arg(quintptr(this)))
 {
     Database::open(m_connection, m_file, QStringLiteral("state"));
 }

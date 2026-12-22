@@ -10,7 +10,7 @@
 //   1. capa embutida no arquivo (ID3 APIC, FLAC PICTURE, MP4 covr…)
 //   2. imagem na pasta do álbum: cover, folder, front, album, albumart… (.jpg, .jpeg, .png, .webp)
 //
-// As miniaturas ficam em cache em ~/.cache/audire/covers ($XDG_CACHE_HOME respeitado), em JPEG,
+// As miniaturas ficam em cache em ~/.cache/pmedia/covers ($XDG_CACHE_HOME respeitado), em JPEG,
 // em tamanhos fixos. Assim uma grade com mil álbuns não decodifica mil imagens grandes.
 // Imagens corrompidas, enormes ou com dimensões absurdas são recusadas sem travar.
 namespace CoverArt {
@@ -31,7 +31,7 @@ int cacheBucket(int requested);
 class Cache
 {
 public:
-    // dir vazio = ~/.cache/audire/covers
+    // dir vazio = ~/.cache/pmedia/covers
     explicit Cache(const QString &dir = QString());
 
     QString directory() const { return m_dir; }

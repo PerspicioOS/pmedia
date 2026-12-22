@@ -1,4 +1,4 @@
-Source: audire
+Source: pmedia
 Section: video
 Priority: optional
 Maintainer: Perspicio OS <contato@perspicio.invalid>
@@ -18,11 +18,14 @@ Build-Depends: debhelper-compat (= 13),
                qml6-module-perspicio-ui (>= 0.1.0)
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Homepage: https://github.com/PerspicioOS/audire
-Vcs-Git: https://github.com/PerspicioOS/audire.git
+Homepage: https://github.com/PerspicioOS/pmedia
+Vcs-Git: https://github.com/PerspicioOS/pmedia.git
 
-Package: audire
+Package: pmedia
 Architecture: any
+Conflicts: audire (<< 0.1.1~)
+Replaces: audire (<< 0.1.1~)
+Provides: audire (= ${binary:Version})
 Depends: ${shlibs:Depends}, ${misc:Depends},
          libqt6sql6-sqlite,
          qml6-module-qtquick,
@@ -39,7 +42,7 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
          qt6-svg-plugins
 Recommends: breeze-icon-theme, pipewire-pulse | pulseaudio,
             intel-media-va-driver | va-driver-all
-Description: Audire - reprodutor universal de mídia do Perspicio OS
+Description: PMedia - reprodutor universal de mídia do Perspicio OS
  Native, lightweight and minimalist universal media player for Perspicio OS.
  Listen. Watch. Experience.
  .
@@ -53,5 +56,7 @@ Description: Audire - reprodutor universal de mídia do Perspicio OS
  .
  O motor de reprodução é a libmpv do Debian (FFmpeg). Sem anúncios, sem
  rastreamento, sem contas, funciona sem internet e nunca altera os
- arquivos. Instalar o Audire não remove nem substitui outros reprodutores
+ arquivos. Instalar o PMedia não remove nem substitui outros reprodutores
  e não muda os aplicativos padrão.
+ .
+ Substitui o Audire (nome antigo deste aplicativo) e aproveita os dados dele.

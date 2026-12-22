@@ -4,7 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Informações do arquivo: etiquetas e dados técnicos (formato, taxa de amostragem, bits, taxa
@@ -35,7 +35,7 @@ GlassDialog {
         add(qsTr("Faixa"), lib.track)
         add(qsTr("Disco"), lib.disc)
         add(qsTr("Compositor"), lib.composer)
-        add(qsTr("Duração"), lib.durationMs > 0 ? AudireApp.formatTime(lib.durationMs / 1000) : "")
+        add(qsTr("Duração"), lib.durationMs > 0 ? PMediaApp.formatTime(lib.durationMs / 1000) : "")
         add(qsTr("Formato"), (t.audioCodec || lib.codec || "").toUpperCase())
         if (t.container) add(qsTr("Contêiner"), t.container.split(",")[0])
         add(qsTr("Taxa de amostragem"), (t.sampleRate || lib.sampleRate) ? ((t.sampleRate || lib.sampleRate) / 1000).toLocaleString(Qt.locale(), "f", 1) + " kHz" : "")
@@ -52,7 +52,7 @@ GlassDialog {
             add(qsTr("Saída de áudio"), t.audioDevice === "auto" ? qsTr("Automática (sistema)") : t.audioDevice)
             if (t.outputRate) add(qsTr("Taxa na saída"), (t.outputRate / 1000).toLocaleString(Qt.locale(), "f", 1) + " kHz")
         }
-        add(qsTr("Tamanho"), (t.size || lib.size) ? AudireApp.formatSize(t.size || lib.size) : "")
+        add(qsTr("Tamanho"), (t.size || lib.size) ? PMediaApp.formatSize(t.size || lib.size) : "")
         rows = r
         open()
     }
@@ -68,7 +68,7 @@ GlassDialog {
         }
         Text {
             Layout.fillWidth: true
-            text: AudireApp.displayPath(dialog.path)
+            text: PMediaApp.displayPath(dialog.path)
             color: Theme.subtext
             font.pixelSize: Theme.fontCaption
             wrapMode: Text.WrapAnywhere
@@ -102,7 +102,7 @@ GlassDialog {
         }
         RowLayout {
             Layout.fillWidth: true
-            PillButton { text: qsTr("Mostrar na pasta"); onClicked: AudireApp.showInFolder(dialog.path) }
+            PillButton { text: qsTr("Mostrar na pasta"); onClicked: PMediaApp.showInFolder(dialog.path) }
             Item { Layout.fillWidth: true }
             PillButton { text: qsTr("Fechar"); primary: true; onClicked: dialog.close() }
         }

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Perspicio OS
 import QtQuick
 import QtQuick.Layouts
-import Audire
+import PMedia
 import Perspicio.UI
 
 // Barra de progresso da mídia: tempo decorrido, trilho (o GlassSlider da Perspicio UI) e
@@ -23,7 +23,7 @@ RowLayout {
         visible: root.showTimes
         Layout.preferredWidth: Math.max(38, implicitWidth)
         horizontalAlignment: Text.AlignRight
-        text: AudireApp.formatTime(slider.pressed ? slider.value : root.position)
+        text: PMediaApp.formatTime(slider.pressed ? slider.value : root.position)
         color: root.onDark ? Theme.textOnDark : Theme.subtext
         font.pixelSize: Theme.fontCaption
         font.features: { "tnum": 1 }
@@ -67,7 +67,7 @@ RowLayout {
             Text {
                 id: hoverText
                 anchors.centerIn: parent
-                text: AudireApp.formatTime(parent.frac * root.duration)
+                text: PMediaApp.formatTime(parent.frac * root.duration)
                 color: Theme.text
                 font.pixelSize: Theme.fontCaption
             }
@@ -77,7 +77,7 @@ RowLayout {
     Text {
         visible: root.showTimes
         Layout.preferredWidth: Math.max(38, implicitWidth)
-        text: AudireApp.formatTime(root.duration)
+        text: PMediaApp.formatTime(root.duration)
         color: root.onDark ? Theme.textOnDark : Theme.subtext
         font.pixelSize: Theme.fontCaption
         font.features: { "tnum": 1 }
