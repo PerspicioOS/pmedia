@@ -142,7 +142,5 @@ endif()
 # ---------- Testes ----------
 if(PMEDIA_BUILD_TESTS)
     enable_testing()
-    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/CMakeLists.txt")
-        add_subdirectory(tests)
-    endif()
+    add_subdirectory(tests)
 endif()
